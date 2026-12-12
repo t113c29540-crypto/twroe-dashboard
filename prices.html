@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>股價週期圖表 · 全球高ROE 行動看板</title>
+<style>
+:root{--gold:#C9A227;--goldlt:#E8C75A;--bg:#0E1726;--card:#172539;--line:#26384f;--tx:#E8ECF3;--mut:#8A97AC;--up:#E0403A;--down:#22A06B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:18px 14px 60px}
+a{color:var(--goldlt);text-decoration:none}h1{font-size:21px;color:var(--gold);margin:6px 0 4px}
+.sub{color:var(--mut);font-size:13px;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select{background:#0e1726;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:15px;flex:1;min-width:180px}
+.chip{border:1px solid var(--line);background:#0e1726;color:var(--tx);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+.chip.sel{background:var(--gold);color:#1a1407;font-weight:700;border-color:var(--gold)}
+.px{font-size:30px;font-weight:800}.up{color:var(--up)}.down{color:var(--down)}
+.meta{color:var(--mut);font-size:13px;line-height:1.8}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--goldlt)}td:first-child,th:first-child{text-align:left}
+svg{width:100%;height:auto;display:block}
+</style></head><body><div class="wrap">
+<p class="sub"><a href="index.html">← 回行動看板</a> ｜ <a href="viewer.html">📊 互動圖表</a> ｜ <a href="report.html">📄 完整報告</a></p>
+<h1>📈 股價週期圖表</h1>
+<p class="sub" id="dateline">載入最新股價中…</p>
+<div class="card">
+  <div class="row">
+    <select id="stock"></select>
+    <button class="chip" data-p="w">每週</button>
+    <button class="chip sel" data-p="m">每月</button>
+    <button class="chip" data-p="q">每季</button>
+    <button class="chip" data-p="y">每年</button>
+  </div>
+  <div style="margin-top:12px"><span class="px" id="price">—</span> <span id="chg"></span></div>
+  <div class="meta" id="meta"></div>
+  <div id="chart" style="margin-top:10px"></div>
+  <div class="meta" id="range"></div>
+</div>
+<div class="card"><h3 style="margin:4px 0 8px;color:var(--goldlt)">全部股票最新收盤</h3>
+<div style="overflow-x:auto"><table id="tbl"><thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌%</th><th>日期</th></tr></thead><tbody></tbody></table></div></div>
+<p class="sub">資料來源 FinMind TaiwanStockPrice，每個週期取該期最後一個交易日收盤；非交易時段顯示前一交易日收盤。歷史價格未還原權息，分割／配股會造成跳空，僅供研究、非投資建議。</p>
+</div>
+<script>
+let DATA=null,period='m',code=new URLSearchParams(location.search).get('code')||'5904';
+const $=s=>document.querySelector(s);
+const fmt=v=>Number(v).toLocaleString('en',{maximumFractionDigits:2});
+function draw(){
+  const s=DATA.stocks[code];if(!s)return;
+  $('#price').textContent=fmt(s.price);
+  const c=s.chgPct>0?'up':s.chgPct<0?'down':'';
+  $('#chg').innerHTML=`<span class="${c}">${s.chgPct>0?'▲':s.chgPct<0?'▼':'—'} ${Math.abs(s.chgPct).toFixed(2)}%</span>`;
+  $('#meta').textContent=`${s.name} ${code}｜收盤日 ${s.date}｜前收 ${fmt(s.prev)}`;
+  const rows=s[period]||[];
+  const vals=rows.map(r=>r[1]),min=Math.min(...vals),max=Math.max(...vals),rng=(max-min)||1;
+  const W=920,H=320,P=46;
+  const X=i=>P+i/(rows.length-1)*(W-P*1.4),Y=v=>H-34-(v-min)/rng*(H-70);
+  const pts=rows.map((r,i)=>`${X(i).toFixed(1)},${Y(r[1]).toFixed(1)}`).join(' ');
+  const col=vals[vals.length-1]>=vals[0]?'var(--up)':'var(--down)';
+  const ticks=[0,Math.floor(rows.length/2),rows.length-1];
+  $('#chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}">
+    <polygon points="${P},${H-34} ${pts} ${X(rows.length-1)},${H-34}" fill="${col}" opacity="0.13"/>
+    <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.2"/>
+    <circle cx="${X(rows.length-1)}" cy="${Y(vals[vals.length-1])}" r="4" fill="${col}"/>
+    <text x="${P}" y="20" fill="#8A97AC" font-size="13">最高 ${fmt(max)}</text>
+    <text x="${P}" y="${H-40}" fill="#8A97AC" font-size="13">最低 ${fmt(min)}</text>
+    ${ticks.map(i=>`<text x="${X(i)}" y="${H-10}" fill="#8A97AC" font-size="12" text-anchor="middle">${rows[i][0]}</text>`).join('')}
+  </svg>`;
+  const chg=(vals[vals.length-1]/vals[0]-1)*100;
+  $('#range').textContent=`${{w:'每週',m:'每月',q:'每季',y:'每年'}[period]}共 ${rows.length} 期（${rows[0][0]} ～ ${rows[rows.length-1][0]}），期間 ${chg>=0?'+':''}${chg.toFixed(1)}%`;
+}
+fetch('research/_gen/prices.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  DATA=j;
+  $('#dateline').textContent=`最新收盤日 ${j.date}｜共 ${j.count} 檔（行動看板＋互動圖表全部股票）｜來源 ${j.source}`;
+  const sel=$('#stock');
+  Object.entries(j.stocks).forEach(([c,s])=>{
+    const o=document.createElement('option');o.value=c;o.textContent=`${c} ${s.name}（${fmt(s.price)}）`;sel.appendChild(o);});
+  if(!j.stocks[code])code=Object.keys(j.stocks)[0];
+  sel.value=code;
+  sel.onchange=()=>{code=sel.value;history.replaceState(null,'','?code='+code);draw();};
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    period=b.dataset.p;
+    document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('sel',x===b));draw();});
+  const tb=$('#tbl tbody');
+  Object.entries(j.stocks).forEach(([c,s])=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><a href="?code=${c}">${c}</a></td><td style="text-align:left">${s.name}</td><td>${fmt(s.price)}</td><td class="${s.chgPct>0?'up':s.chgPct<0?'down':''}">${s.chgPct>=0?'+':''}${s.chgPct.toFixed(2)}%</td><td>${s.date}</td>`;
+    tb.appendChild(tr);});
+  draw();
+}).catch(()=>{$('#dateline').textContent='股價資料載入失敗，請稍後再試。';});
+</script></body></html>

@@ -192,7 +192,8 @@ window.ROE_DATA = {"meta":{"source":"台股20年高ROE分析.xlsx","sheets":["�
   const header = el('header', {},
     el('h1', { text: '台股 20 年高 ROE 分析' }),
     el('span', { class: 'src', text: '來源：' + D.meta.source + '（靜態頁面，資料已內嵌、無外部連線）' }),
-    el('a', { class: 'src', href: './index.html', text: '← 回行動看板' }));
+    el('a', { class: 'src', href: './index.html', text: '← 回行動看板' }),
+    el('a', { class: 'src', href: './prices.html', text: '📈 股價週期圖（週/月/季/年）' }));
   const nav = el('nav', { role: 'tablist' });
   const themeBtn = el('button', { class: 'btn', title: '切換深淺色', text: '◐ 主題', onclick: () => {
     const root = document.documentElement;
@@ -825,6 +826,33 @@ window.ROE_DATA = {"meta":{"source":"台股20年高ROE分析.xlsx","sheets":["�
     if (active.id === 'val') buildVal();
   }
   selectTab('summary');
+  // 最新股價覆蓋內嵌舊價：prices.json（全部66檔）＋ valuations.json（便宜/合理價）
+  Promise.all([
+    fetch('research/_gen/prices.json', {cache:'no-store'}).then(r=>r.json()).catch(()=>null),
+    fetch('research/_gen/valuations.json', {cache:'no-store'}).then(r=>r.json()).catch(()=>null)
+  ]).then(([pj, vj]) => {
+    if (!pj) return;
+    const P = pj.stocks || {}, V = (vj && vj.v) || {};
+    D.summary.forEach(r => {
+      const c = String(r['代號']), p = P[c], v = V[c];
+      if (p) r['現價'] = p.price;
+      if (v) { if (v.cheap != null) r['便宜價'] = v.cheap; if (v.fair != null) r['合理價'] = v.fair; }
+      if (r['合理價']) r['現價/合理價'] = +(r['現價'] / r['合理價']).toFixed(2);
+    });
+    D.valuation.forEach(r => {
+      const c = String(r['代號']), p = P[c], v = V[c];
+      if (p) r['現價'] = p.price;
+      if (v) {
+        if (v.cheap != null) r['便宜價(積極)'] = v.cheap;
+        if (v.fair != null) r['合理價'] = v.fair;
+        if (v.per != null) r['目前本益比'] = v.per;
+        if (v.pbr != null) r['目前股價淨值比'] = v.pbr;
+      }
+    });
+    const src = document.querySelector('header .src');
+    if (src) src.textContent = 'ROE 歷史來源：' + D.meta.source + '｜現價更新至 ' + pj.date + ' 收盤（FinMind）';
+    renderAll();
+  });
 })();
 </script>
 </body>

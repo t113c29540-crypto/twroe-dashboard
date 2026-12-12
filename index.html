@@ -151,7 +151,7 @@
     <div class="btn on" id="autoBtn" onclick="toggleAuto()">⏱ 自動:開</div>
     <div class="btn" onclick="openProfile()">👤 個人檔</div>
   </div>
-  <div class="toplinks"><a href="research/">📑 研究報導</a><a href="viewer.html">📊 互動圖表</a><a href="manual.html">📖 操作手冊</a><a href="report.html">📄 完整報告</a></div>
+  <div class="toplinks"><a href="research/">📑 研究報導</a><a href="viewer.html">📊 互動圖表</a><a href="prices.html">📈 股價週期圖</a><a href="manual.html">📖 操作手冊</a><a href="report.html">📄 完整報告</a></div>
   <div class="addbar">
     <input id="addInput" inputmode="numeric" placeholder="輸入股票代號加入自選(如 2317)" onkeydown="if(event.key==='Enter')addStock()">
     <button onclick="addStock()">＋加入</button>
@@ -451,6 +451,7 @@ function cardEl(d){
   body+=`<div class="tools">
       <button onclick="toggle5('${d.code}')">📋 五檔</button>
       <button onclick="toggleChart('${d.code}')">📈 走勢</button>
+      <button onclick="location.href='prices.html?code=${d.code}'">🗓 週/月/季/年</button>
       <button onclick="openNews('${d.code}')">📰 新聞</button>
       ${d.grp==='watch'?`<button class="rm" onclick="rmStock('${d.code}')">✕</button>`:`<button class="ord" onclick="openSim('${d.code}')">📝 模擬</button>`}
     </div>
@@ -741,7 +742,18 @@ function loadValuations(){  // 優化:同源讀 valuations.json 填前50估值,�
     all().forEach(d=>{const x=v[d.code];if(!x)return;
       if(x.cheap!=null)d.cheap=x.cheap;if(x.fair!=null)d.fair=x.fair;
       if(x.roe!=null&&d.grp!=='top')d.roe=x.roe;  // top10 的 roe 是15年均會計ROE,勿用即時市場ROE覆寫
-      if(x.per!=null)d.per=x.per;if(x.pbr!=null)d.pbr=x.pbr;if(!d.price&&x.price)d.price=x.price;d.valFail=false;});
+      if(x.per!=null)d.per=x.per;if(x.pbr!=null)d.pbr=x.pbr;
+      if(x.price&&!d.live){d.price=x.price;if(x.ret&&x.ret.d!=null)d.prev=+(x.price/(1+x.ret.d/100)).toFixed(2);}
+      d.valFail=false;});
+    render();
+  }).catch(()=>{});
+}
+function loadPrices(){  // 同源 prices.json：全部66檔最新收盤快照，覆蓋內嵌舊價（即時報價成功時再被MIS覆蓋）
+  fetch('research/_gen/prices.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+    const v=j.stocks||{};
+    all().forEach(d=>{const x=v[d.code];if(!x||d.live)return;
+      d.price=x.price;d.prev=x.prev;d.priceDate=x.date;});
+    const b=$("#vbase");if(b&&j.date)b.textContent='股價基準 '+j.date;
     render();
   }).catch(()=>{});
 }
@@ -1015,7 +1027,7 @@ function renderHeat(){const list=$("#list");
   html+=sec('₿ 加密前50',CRYPTO,CRY_LIM,CRYPTO_DATE);
   html+=`<div class="disc" style="margin-top:8px"><b>即時等級（誠實標示）</b>：台股＝盤中約20秒（證交所MIS）｜加密＝真即時（CoinGecko 直連）｜全球/ETF/期貨/債券＝雲端排程<b>盤中每2小時</b>快刷（Yahoo 擋瀏覽器直連代理，實測不可行）；本頁每5分鐘自動重拉資料檔。紅=漲、綠=跌（台股慣例），每格印數字（色覺輔助）。版面概念借鏡 Finviz Market Map。非投資建議。</div>`;
   list.innerHTML=html;}
-setInterval(()=>{loadValuations();loadGlobal();loadETF();loadCrypto();loadMacro();},5*60*1000); // 前端每5分鐘輪詢資料檔
+setInterval(()=>{loadValuations();loadPrices();loadGlobal();loadETF();loadCrypto();loadMacro();},5*60*1000); // 前端每5分鐘輪詢資料檔
 // ===== 🎯 SWOT 象限圖(股價變動×品質;統計象限非投資建議) =====
 let VALMAP={},swotGrp='tw',swotPer='d',swotZoom=1,WRETS={};
 const SWOT_ZOOMS=[[1,'1×'],[2,'2×'],[4,'4×']];
@@ -1310,7 +1322,7 @@ function renderStrat(){
 }
 
 /*==ANALYSIS_MODULE_END==*/
-buildFilters();buildTopN();setStatus();render();loadValuations();loadGlobal();loadETF();loadCrypto();loadMacro();refresh();loop();
+buildFilters();buildTopN();setStatus();render();loadValuations();loadPrices();loadGlobal();loadETF();loadCrypto();loadMacro();refresh();loop();
 loadMarquee();setInterval(loadMarquee,10*60*1000);
 if(localStorage.getItem('twroe_push'))pushState(true);
 if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}

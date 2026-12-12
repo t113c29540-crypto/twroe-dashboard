@@ -28,7 +28,7 @@ ol.refs{padding-left:22px;font-size:14px;line-height:2}
 .fl-t{fill:#E8ECF3;font-size:13px;font-weight:700}
 .fl-s{fill:#8A97AC;font-size:10.5px}
 </style></head><body><div class="wrap">
-<p class="sub"><a href="index.html">← 回行動看板</a> ｜ <a href="research/">📑 研究報導</a> ｜ <a href="manual.html">📖 操作手冊</a></p>
+<p class="sub"><a href="index.html">← 回行動看板</a> ｜ <a href="research/">📑 研究報導</a> ｜ <a href="prices.html">📈 股價週期圖（週/月/季/年）</a> ｜ <a href="manual.html">📖 操作手冊</a></p>
 <h1>📄 完整系統報告：全球股市高 ROE 長青股研究系統</h1>
 <p class="sub">系統架構、研究方法與公式、圖表比較與設計依據、限制與風險。<b>本報告為數據彙整與教育用途，非投資建議。</b></p>
 
@@ -131,5 +131,19 @@ ol.refs{padding-left:22px;font-size:14px;line-height:2}
 <li id="r14">Nielsen, J., "10 Usability Heuristics for User Interface Design"，Nielsen Norman Group，https://www.nngroup.com</li>
 </ol></div>
 
+<h2>最新股價（全部股票）</h2>
+<div class="card"><p class="sub" id="pxdate">載入最新收盤中…</p>
+<div style="overflow-x:auto"><table id="pxtbl"><thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌%</th></tr></thead><tbody></tbody></table></div>
+<p class="sub">每週／每月／每季／每年走勢圖請見 <a href="prices.html">📈 股價週期圖</a>。</p></div>
+<script>
+fetch('research/_gen/prices.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  document.getElementById('pxdate').textContent='收盤日 '+j.date+'｜共 '+j.count+' 檔｜來源 '+j.source+'（非交易時段顯示前一交易日收盤）';
+  const tb=document.querySelector('#pxtbl tbody');
+  Object.entries(j.stocks).forEach(([c,s])=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td><a href="prices.html?code='+c+'">'+c+'</a></td><td>'+s.name+'</td><td>'+Number(s.price).toLocaleString('en')+'</td><td class="'+(s.chgPct>0?'r':s.chgPct<0?'g':'')+'">'+(s.chgPct>=0?'+':'')+s.chgPct.toFixed(2)+'%</td>';
+    tb.appendChild(tr);});
+}).catch(()=>{document.getElementById('pxdate').textContent='股價資料載入失敗。';});
+</script>
 <div class="foot">版本：2026-07 ｜ 全部圖表由程式自動生成（純 SVG，無外部圖表庫）｜ 台股資料 [1][2][3]、全球資料 [4] ｜ 本報告與系統為教育用途之數據彙整，<b>非投資建議，盈虧自負</b>。</div>
 </div></body></html>
