@@ -1,75 +1,124 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SMA交叉回測 · 全球高ROE看板</title><style>body{font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;margin:16px;background:#0f172a;color:#e2e8f0}h1{font-size:22px}p,li{line-height:1.6;color:#cbd5e1}.warn{background:#7f1d1d;padding:12px;border-radius:10px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #334155;padding:6px;text-align:right;white-space:nowrap}th{position:sticky;top:0;background:#1e293b}td:nth-child(2){text-align:left}a{color:#38bdf8}.wrap{overflow:auto;max-height:75vh}</style></head><body>
-<h1>📈 SMA交叉回測（看板66檔）</h1>
-<p>資料至2026-12-11。每檔快線5–200 × 慢線10–300（慢線&gt;快線）共38,700組，66檔合計約255萬組。黃金交叉全倉買、死亡交叉賣、只做多，初始100萬元，含手續費0.1425%與證交稅0.3%近似，未計股息；價格未還原權息/分割。總損失為虧損交易金額加總（複利）。</p>
-<div class="warn"><b>重要警告：</b>最佳參數是事後挑選，嚴重過度配適。TradingView抽驗前3名結果遠低於Python：台光電14/173 Python +38,858% vs TradingView +26,052%（回撤-29.6%、19筆、總損失-1,053萬）；勤誠15/28 +10,577% vs +250%（回撤-25.9%、34筆、總損失-156萬）；信驊80/85 +9,463% vs +800%（回撤-30.7%、30筆、總損失-204萬）。差異來自資料起始日、分割/權息處理與成交假設。請以TradingView數字為準，本頁僅供研究，非投資建議。</div>
-<p>8/25半倉+8%停損為統一參數對照：66檔中54檔正報酬，中位數約+100.8%，但同樣是歷史回測。</p>
-<div class="wrap"><table><thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>最佳快/慢</th><th>總報酬</th><th>最大回撤</th><th>交易</th><th>勝率</th><th>總損失(元)</th><th>8/25半倉停損</th><th>其回撤</th><th>其總損失</th><th>最佳參數訊號</th></tr></thead><tbody><tr><td>2383</td><td>台光電</td><td>3590</td><td>14/173</td><td>38,858.1%</td><td>-55.9%</td><td>23</td><td>56.5%</td><td>-11,689,594</td><td>905.9%</td><td>-29.4%</td><td>-8,491,606</td><td>空手</td></tr>
-<tr><td>8210</td><td>勤誠</td><td>410</td><td>15/28</td><td>10,576.8%</td><td>-41.2%</td><td>83</td><td>44.6%</td><td>-42,627,971</td><td>529.8%</td><td>-31.0%</td><td>-4,826,940</td><td>空手</td></tr>
-<tr><td>5274</td><td>信驊</td><td>10725</td><td>80/85</td><td>9,463.3%</td><td>-53.5%</td><td>50</td><td>62.0%</td><td>-28,460,941</td><td>210.2%</td><td>-37.0%</td><td>-3,140,243</td><td>空手</td></tr>
-<tr><td>3563</td><td>牧德</td><td>494.5</td><td>80/83</td><td>9,119.9%</td><td>-59.1%</td><td>61</td><td>45.9%</td><td>-80,611,841</td><td>524.9%</td><td>-26.7%</td><td>-5,919,097</td><td>空手</td></tr>
-<tr><td>2404</td><td>漢唐</td><td>880</td><td>188/227</td><td>6,974.9%</td><td>-39.3%</td><td>12</td><td>58.3%</td><td>-10,774,590</td><td>304.9%</td><td>-22.3%</td><td>-3,193,074</td><td>持有</td></tr>
-<tr><td>2059</td><td>川湖</td><td>5875</td><td>35/104</td><td>5,097.3%</td><td>-51.1%</td><td>25</td><td>52.0%</td><td>-1,766,784</td><td>132.8%</td><td>-39.6%</td><td>-2,365,644</td><td>空手</td></tr>
-<tr><td>1477</td><td>聚陽</td><td>267.5</td><td>8/114</td><td>4,931.5%</td><td>-30.2%</td><td>32</td><td>56.2%</td><td>-11,186,469</td><td>162.5%</td><td>-26.7%</td><td>-3,484,953</td><td>持有</td></tr>
-<tr><td>8299</td><td>群聯</td><td>1540</td><td>72/84</td><td>4,867.8%</td><td>-71.2%</td><td>44</td><td>52.3%</td><td>-10,316,088</td><td>477.1%</td><td>-26.9%</td><td>-4,951,838</td><td>空手</td></tr>
-<tr><td>1476</td><td>儒鴻</td><td>394</td><td>166/171</td><td>4,536.6%</td><td>-35.1%</td><td>46</td><td>52.2%</td><td>-19,411,635</td><td>171.6%</td><td>-48.3%</td><td>-5,306,845</td><td>持有</td></tr>
-<tr><td>3293</td><td>鈊象</td><td>785</td><td>31/104</td><td>4,360.7%</td><td>-61.1%</td><td>25</td><td>52.0%</td><td>-26,743,897</td><td>480.0%</td><td>-31.9%</td><td>-4,786,747</td><td>持有</td></tr>
-<tr><td>2308</td><td>台達電</td><td>955</td><td>19/151</td><td>3,997.7%</td><td>-40.7%</td><td>15</td><td>53.3%</td><td>-3,514,514</td><td>139.8%</td><td>-35.9%</td><td>-2,408,958</td><td>空手</td></tr>
-<tr><td>1215</td><td>卜蜂</td><td>103</td><td>11/91</td><td>3,726.9%</td><td>-25.1%</td><td>34</td><td>50.0%</td><td>-14,952,361</td><td>135.7%</td><td>-33.9%</td><td>-2,632,076</td><td>空手</td></tr>
-<tr><td>3529</td><td>力旺</td><td>3095</td><td>104/139</td><td>3,427.8%</td><td>-58.4%</td><td>24</td><td>54.2%</td><td>-10,806,223</td><td>307.0%</td><td>-38.0%</td><td>-5,424,813</td><td>空手</td></tr>
-<tr><td>2049</td><td>上銀</td><td>287.5</td><td>8/41</td><td>3,210.0%</td><td>-45.6%</td><td>66</td><td>40.9%</td><td>-60,578,841</td><td>282.0%</td><td>-42.9%</td><td>-6,272,316</td><td>持有</td></tr>
-<tr><td>3008</td><td>大立光</td><td>3895</td><td>29/48</td><td>2,715.1%</td><td>-52.3%</td><td>61</td><td>47.5%</td><td>-28,931,960</td><td>195.2%</td><td>-27.0%</td><td>-5,816,633</td><td>空手</td></tr>
-<tr><td>2330</td><td>台積電</td><td>2010</td><td>117/297</td><td>2,642.3%</td><td>-30.8%</td><td>7</td><td>71.4%</td><td>-76,576</td><td>102.1%</td><td>-25.4%</td><td>-1,501,063</td><td>持有</td></tr>
-<tr><td>2454</td><td>聯發科</td><td>3485</td><td>9/28</td><td>2,494.9%</td><td>-47.8%</td><td>95</td><td>46.3%</td><td>-14,918,716</td><td>353.5%</td><td>-31.6%</td><td>-3,080,593</td><td>持有</td></tr>
-<tr><td>5536</td><td>聖暉</td><td>687</td><td>95/99</td><td>2,454.1%</td><td>-43.1%</td><td>43</td><td>58.1%</td><td>-9,545,320</td><td>178.6%</td><td>-21.1%</td><td>-1,499,050</td><td>空手</td></tr>
-<tr><td>1707</td><td>葡萄王</td><td>77.1</td><td>69/101</td><td>2,260.5%</td><td>-58.8%</td><td>24</td><td>54.2%</td><td>-10,384,553</td><td>133.5%</td><td>-41.4%</td><td>-4,178,976</td><td>空手</td></tr>
-<tr><td>5234</td><td>達興材料</td><td>207</td><td>10/28</td><td>2,255.4%</td><td>-50.0%</td><td>64</td><td>48.4%</td><td>-14,537,754</td><td>263.0%</td><td>-34.3%</td><td>-2,372,293</td><td>空手</td></tr>
-<tr><td>5434</td><td>崇越</td><td>394.5</td><td>78/93</td><td>1,924.1%</td><td>-44.5%</td><td>38</td><td>60.5%</td><td>-4,309,157</td><td>91.9%</td><td>-41.5%</td><td>-2,034,841</td><td>持有</td></tr>
-<tr><td>3023</td><td>信邦</td><td>296.5</td><td>177/231</td><td>1,488.3%</td><td>-38.6%</td><td>13</td><td>84.6%</td><td>-604,857</td><td>88.2%</td><td>-33.4%</td><td>-2,258,141</td><td>持有</td></tr>
-<tr><td>3034</td><td>聯詠</td><td>429.5</td><td>12/30</td><td>1,411.7%</td><td>-42.4%</td><td>93</td><td>40.9%</td><td>-23,777,924</td><td>23.7%</td><td>-37.1%</td><td>-2,191,196</td><td>空手</td></tr>
-<tr><td>9910</td><td>豐泰</td><td>54.7</td><td>107/151</td><td>1,342.1%</td><td>-34.0%</td><td>19</td><td>57.9%</td><td>-6,311,579</td><td>14.5%</td><td>-54.0%</td><td>-3,061,982</td><td>空手</td></tr>
-<tr><td>6206</td><td>飛捷</td><td>104</td><td>9/27</td><td>1,198.8%</td><td>-36.2%</td><td>102</td><td>38.2%</td><td>-13,057,722</td><td>266.2%</td><td>-22.0%</td><td>-3,284,497</td><td>空手</td></tr>
-<tr><td>1580</td><td>新麥</td><td>93</td><td>89/207</td><td>1,093.0%</td><td>-27.4%</td><td>10</td><td>70.0%</td><td>-1,220,825</td><td>78.2%</td><td>-27.4%</td><td>-2,742,325</td><td>空手</td></tr>
-<tr><td>2707</td><td>晶華</td><td>166</td><td>11/24</td><td>1,087.5%</td><td>-46.4%</td><td>123</td><td>35.8%</td><td>-29,140,714</td><td>332.4%</td><td>-29.5%</td><td>-5,559,571</td><td>空手</td></tr>
-<tr><td>8109</td><td>博大</td><td>123.5</td><td>14/83</td><td>1,031.9%</td><td>-35.7%</td><td>39</td><td>43.6%</td><td>-5,537,409</td><td>161.4%</td><td>-15.8%</td><td>-2,598,824</td><td>空手</td></tr>
-<tr><td>2207</td><td>和泰車</td><td>540</td><td>90/276</td><td>860.8%</td><td>-52.5%</td><td>8</td><td>75.0%</td><td>-257,816</td><td>105.2%</td><td>-34.8%</td><td>-3,059,172</td><td>持有</td></tr>
-<tr><td>3213</td><td>茂訊</td><td>103</td><td>75/82</td><td>851.4%</td><td>-57.9%</td><td>62</td><td>51.6%</td><td>-8,594,971</td><td>130.4%</td><td>-28.4%</td><td>-2,904,608</td><td>空手</td></tr>
-<tr><td>5904</td><td>寶雅</td><td>67.5</td><td>12/29</td><td>826.2%</td><td>-39.5%</td><td>97</td><td>43.3%</td><td>-14,831,374</td><td>170.6%</td><td>-27.0%</td><td>-3,340,467</td><td>空手</td></tr>
-<tr><td>9914</td><td>美利達</td><td>58.5</td><td>197/226</td><td>820.7%</td><td>-52.0%</td><td>13</td><td>46.2%</td><td>-8,556,507</td><td>100.3%</td><td>-35.4%</td><td>-3,646,894</td><td>空手</td></tr>
-<tr><td>1537</td><td>廣隆</td><td>111.5</td><td>18/141</td><td>814.3%</td><td>-47.1%</td><td>23</td><td>34.8%</td><td>-5,689,783</td><td>149.4%</td><td>-30.9%</td><td>-3,565,830</td><td>空手</td></tr>
-<tr><td>2474</td><td>可成</td><td>200.5</td><td>14/33</td><td>806.2%</td><td>-56.8%</td><td>87</td><td>40.2%</td><td>-23,750,606</td><td>103.3%</td><td>-36.7%</td><td>-3,978,772</td><td>持有</td></tr>
-<tr><td>1773</td><td>勝一</td><td>134</td><td>76/207</td><td>787.5%</td><td>-42.5%</td><td>6</td><td>100.0%</td><td>0</td><td>22.0%</td><td>-25.7%</td><td>-1,755,825</td><td>空手</td></tr>
-<tr><td>2395</td><td>研華</td><td>649</td><td>182/193</td><td>784.7%</td><td>-36.0%</td><td>27</td><td>66.7%</td><td>-2,440,160</td><td>32.7%</td><td>-30.2%</td><td>-1,721,462</td><td>持有</td></tr>
-<tr><td>2640</td><td>大車隊</td><td>138.5</td><td>5/32</td><td>766.4%</td><td>-35.3%</td><td>66</td><td>39.4%</td><td>-7,841,818</td><td>107.9%</td><td>-30.3%</td><td>-1,727,665</td><td>持有</td></tr>
-<tr><td>1232</td><td>大統益</td><td>176</td><td>57/90</td><td>744.8%</td><td>-26.7%</td><td>35</td><td>57.1%</td><td>-2,482,538</td><td>101.4%</td><td>-19.6%</td><td>-1,314,351</td><td>持有</td></tr>
-<tr><td>9941</td><td>裕融</td><td>67.7</td><td>14/31</td><td>706.9%</td><td>-40.6%</td><td>82</td><td>40.2%</td><td>-9,307,079</td><td>108.9%</td><td>-34.3%</td><td>-2,373,431</td><td>空手</td></tr>
-<tr><td>1590</td><td>亞德客-KY</td><td>930</td><td>72/74</td><td>706.4%</td><td>-46.2%</td><td>90</td><td>51.1%</td><td>-10,136,035</td><td>65.7%</td><td>-30.4%</td><td>-2,202,368</td><td>空手</td></tr>
-<tr><td>2385</td><td>群光</td><td>94.5</td><td>37/92</td><td>661.2%</td><td>-46.0%</td><td>27</td><td>44.4%</td><td>-4,603,331</td><td>-9.9%</td><td>-50.6%</td><td>-2,075,589</td><td>空手</td></tr>
-<tr><td>9942</td><td>茂順</td><td>109</td><td>95/240</td><td>636.1%</td><td>-37.6%</td><td>11</td><td>63.6%</td><td>-1,040,797</td><td>56.9%</td><td>-21.9%</td><td>-1,749,456</td><td>空手</td></tr>
-<tr><td>6263</td><td>普萊德</td><td>160.5</td><td>26/173</td><td>613.7%</td><td>-37.5%</td><td>15</td><td>60.0%</td><td>-755,383</td><td>102.4%</td><td>-22.9%</td><td>-1,917,350</td><td>空手</td></tr>
-<tr><td>1227</td><td>佳格</td><td>22.95</td><td>51/77</td><td>613.6%</td><td>-51.0%</td><td>38</td><td>39.5%</td><td>-9,296,936</td><td>84.2%</td><td>-38.0%</td><td>-2,590,001</td><td>空手</td></tr>
-<tr><td>8114</td><td>振樺電</td><td>144.5</td><td>57/168</td><td>574.6%</td><td>-51.8%</td><td>14</td><td>42.9%</td><td>-3,536,131</td><td>6.3%</td><td>-51.6%</td><td>-2,336,096</td><td>空手</td></tr>
-<tr><td>8083</td><td>瑞穎</td><td>152.5</td><td>15/272</td><td>548.5%</td><td>-25.4%</td><td>12</td><td>41.7%</td><td>-1,479,101</td><td>60.9%</td><td>-33.4%</td><td>-1,394,900</td><td>空手</td></tr>
-<tr><td>1723</td><td>中碳</td><td>68.7</td><td>73/87</td><td>532.0%</td><td>-27.3%</td><td>36</td><td>50.0%</td><td>-3,640,192</td><td>17.3%</td><td>-33.7%</td><td>-1,853,472</td><td>空手</td></tr>
-<tr><td>1565</td><td>精華</td><td>80.8</td><td>46/209</td><td>428.7%</td><td>-39.9%</td><td>9</td><td>44.4%</td><td>-1,839,853</td><td>94.0%</td><td>-39.3%</td><td>-3,478,367</td><td>空手</td></tr>
-<tr><td>1216</td><td>統一</td><td>78.4</td><td>45/124</td><td>373.4%</td><td>-32.3%</td><td>20</td><td>55.0%</td><td>-1,628,157</td><td>-33.1%</td><td>-55.2%</td><td>-1,569,434</td><td>持有</td></tr>
-<tr><td>6146</td><td>耕興</td><td>202</td><td>10/75</td><td>319.5%</td><td>-52.1%</td><td>47</td><td>34.0%</td><td>-7,311,948</td><td>23.7%</td><td>-33.5%</td><td>-2,164,323</td><td>持有</td></tr>
-<tr><td>3130</td><td>一零四</td><td>207</td><td>197/229</td><td>297.2%</td><td>-30.3%</td><td>15</td><td>60.0%</td><td>-566,756</td><td>-13.5%</td><td>-33.1%</td><td>-1,139,257</td><td>空手</td></tr>
-<tr><td>6505</td><td>台塑化</td><td>77.5</td><td>106/156</td><td>291.0%</td><td>-46.3%</td><td>17</td><td>29.4%</td><td>-892,538</td><td>-45.5%</td><td>-59.4%</td><td>-1,361,361</td><td>持有</td></tr>
-<tr><td>5903</td><td>全家</td><td>188.5</td><td>97/102</td><td>274.9%</td><td>-30.1%</td><td>67</td><td>47.8%</td><td>-2,691,902</td><td>31.2%</td><td>-25.1%</td><td>-1,305,308</td><td>空手</td></tr>
-<tr><td>8446</td><td>華研</td><td>80.4</td><td>10/21</td><td>252.3%</td><td>-41.5%</td><td>82</td><td>41.5%</td><td>-4,971,408</td><td>59.5%</td><td>-23.2%</td><td>-961,822</td><td>持有</td></tr>
-<tr><td>3045</td><td>台灣大</td><td>128</td><td>112/142</td><td>250.7%</td><td>-39.5%</td><td>25</td><td>52.0%</td><td>-1,907,159</td><td>-28.8%</td><td>-37.8%</td><td>-1,169,666</td><td>持有</td></tr>
-<tr><td>8416</td><td>實威</td><td>168</td><td>24/50</td><td>247.5%</td><td>-47.0%</td><td>34</td><td>41.2%</td><td>-2,947,108</td><td>-7.1%</td><td>-48.8%</td><td>-1,344,764</td><td>空手</td></tr>
-<tr><td>6281</td><td>全國電</td><td>48.2</td><td>47/87</td><td>241.5%</td><td>-26.6%</td><td>25</td><td>56.0%</td><td>-1,066,577</td><td>-20.7%</td><td>-43.9%</td><td>-1,160,225</td><td>空手</td></tr>
-<tr><td>9921</td><td>巨大</td><td>78.1</td><td>49/88</td><td>213.2%</td><td>-65.9%</td><td>30</td><td>56.7%</td><td>-4,396,743</td><td>-29.4%</td><td>-56.7%</td><td>-1,732,851</td><td>空手</td></tr>
-<tr><td>6202</td><td>盛群</td><td>40.75</td><td>17/27</td><td>186.1%</td><td>-59.3%</td><td>108</td><td>41.7%</td><td>-7,420,845</td><td>46.2%</td><td>-43.2%</td><td>-3,045,319</td><td>空手</td></tr>
-<tr><td>2912</td><td>統一超</td><td>203.5</td><td>192/285</td><td>185.2%</td><td>-26.6%</td><td>11</td><td>72.7%</td><td>-382,447</td><td>-54.5%</td><td>-58.9%</td><td>-1,399,837</td><td>空手</td></tr>
-<tr><td>2412</td><td>中華電</td><td>168.5</td><td>73/86</td><td>174.9%</td><td>-22.0%</td><td>42</td><td>54.8%</td><td>-903,808</td><td>-5.7%</td><td>-23.2%</td><td>-857,006</td><td>持有</td></tr>
-<tr><td>6803</td><td>崑鼎</td><td>245.5</td><td>107/122</td><td>144.5%</td><td>-40.5%</td><td>30</td><td>50.0%</td><td>-1,174,596</td><td>16.8%</td><td>-26.2%</td><td>-966,009</td><td>空手</td></tr>
-<tr><td>3611</td><td>鼎翰</td><td>178</td><td>6/22</td><td>141.7%</td><td>-51.8%</td><td>116</td><td>36.2%</td><td>-7,131,153</td><td>45.0%</td><td>-25.0%</td><td>-1,958,873</td><td>持有</td></tr>
-<tr><td>9917</td><td>中保科</td><td>105.5</td><td>191/264</td><td>45.4%</td><td>-50.7%</td><td>15</td><td>46.7%</td><td>-483,527</td><td>-29.7%</td><td>-33.7%</td><td>-1,064,305</td><td>持有</td></tr>
-<tr><td>5287</td><td>數字</td><td>119</td><td>75/85</td><td>18.5%</td><td>-33.6%</td><td>36</td><td>41.7%</td><td>-1,095,176</td><td>-43.4%</td><td>-51.6%</td><td>-940,492</td><td>空手</td></tr>
-<tr><td>8422</td><td>可寧衛</td><td>22.85</td><td>151/154</td><td>-30.0%</td><td>-57.5%</td><td>49</td><td>40.8%</td><td>-811,717</td><td>149.9%</td><td>-25.3%</td><td>-1,092,209</td><td>空手</td></tr>
+<title>SMA交叉回測 · 全球高ROE看板</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+header{padding:28px 20px 8px;max-width:1200px;margin:auto}h1{font-size:28px;margin:0 0 8px}.sub{color:#94a3b8;line-height:1.7}
+main{max-width:1200px;margin:auto;padding:16px 20px 40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px}.card b{font-size:26px;color:#38bdf8;display:block}.card span{color:#94a3b8;font-size:13px}
+.warn{background:#450a0a;border:1px solid #991b1b;padding:16px;border-radius:14px;line-height:1.8}
+section{background:#111c30;border:1px solid #1e293b;border-radius:14px;padding:18px;margin:16px 0}h2{margin-top:0;color:#7dd3fc}p,li{line-height:1.8;color:#cbd5e1}
+.bar-row{display:grid;grid-template-columns:130px 1fr 110px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar{height:18px;background:linear-gradient(90deg,#0ea5e9,#22c55e);border-radius:6px;min-width:4px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:#fff;font-size:16px;margin:10px 0}
+.wrap{overflow:auto;max-height:70vh;border-radius:12px}table{border-collapse:collapse;width:100%;font-size:13px;background:#0b1220}
+th,td{border-bottom:1px solid #1e293b;padding:8px;text-align:right;white-space:nowrap}th{position:sticky;top:0;background:#1e293b;cursor:pointer}td:nth-child(2){text-align:left}
+.pos{color:#4ade80}.neg{color:#f87171}a{color:#38bdf8}details{margin:10px 0}summary{cursor:pointer;color:#7dd3fc;font-weight:700}
+@media(max-width:640px){.bar-row{grid-template-columns:90px 1fr 80px;font-size:12px}h1{font-size:22px}}
+</style></head><body>
+<header><h1>🔬 SMA交叉回測（看板66檔）</h1><p class="sub">快線5–200 × 慢線10–300交叉配對 · 日線 · 資料至2026-12-11 · <a href="index.html">← 回看板首頁</a> · <a href="prices.html">股價週期圖</a></p></header>
+<main>
+<div class="cards">
+<div class="card"><b>66檔</b><span>看板全部股票</span></div>
+<div class="card"><b>38,700組/檔</b><span>快慢線交叉配對（慢線&gt;快線）</span></div>
+<div class="card"><b>約255萬組</b><span>Python自動跑完</span></div>
+<div class="card"><b>54/66</b><span>8/25半倉+8%停損正報酬</span></div>
+</div>
+<div class="warn"><b>⚠️ 先看警告，再看數字。</b>「最佳參數」是從38,700組裡事後挑出報酬最高的一組，必然過度配適（overfitting）：它記住了過去的每一次波動，不代表未來。TradingView抽驗前3名遠低於Python（台光電+26,052% vs +38,858%、勤誠+250% vs +10,577%、信驊+800% vs +9,463%）。本頁是研究工具，不是買賣建議。</div>
+
+<section><h2>📊 圖表一：Python最佳參數報酬前10名（對數尺度）</h2>
+<p>報酬差距達數百倍，線性圖會讓後段看不見，故用對數尺度。注意：名次越前面，過度配適通常越嚴重——台光電14/173在TradingView只剩約2/3，勤誠15/28只剩約1/42。</p>
+<div class='bar-row'><span>2383 台光電</span><div class='bar' style='width:100.0%'></div><b>+38,858%</b></div><div class='bar-row'><span>8210 勤誠</span><div class='bar' style='width:87.7%'></div><b>+10,577%</b></div><div class='bar-row'><span>5274 信驊</span><div class='bar' style='width:86.6%'></div><b>+9,463%</b></div><div class='bar-row'><span>3563 牧德</span><div class='bar' style='width:86.3%'></div><b>+9,120%</b></div><div class='bar-row'><span>2404 漢唐</span><div class='bar' style='width:83.7%'></div><b>+6,975%</b></div><div class='bar-row'><span>2059 川湖</span><div class='bar' style='width:80.8%'></div><b>+5,097%</b></div><div class='bar-row'><span>1477 聚陽</span><div class='bar' style='width:80.5%'></div><b>+4,932%</b></div><div class='bar-row'><span>8299 群聯</span><div class='bar' style='width:80.3%'></div><b>+4,868%</b></div><div class='bar-row'><span>1476 儒鴻</span><div class='bar' style='width:79.7%'></div><b>+4,537%</b></div><div class='bar-row'><span>3293 鈊象</span><div class='bar' style='width:79.3%'></div><b>+4,361%</b></div></section>
+
+<section><h2>🧭 怎麼讀這張表（大師級說明）</h2>
+<details open><summary>1. 策略規則</summary><p>快線（短期SMA）由下往上穿越慢線（長期SMA）＝黃金交叉，全倉買進；快線跌破慢線＝死亡交叉，全部賣出。只做多、不加碼、初始資金100萬元。含手續費0.1425%與證交稅0.3%近似，未計股息，價格未還原權息/分割。</p></details>
+<details><summary>2. 總報酬與總損失</summary><p>總報酬是複利結果：100萬變成多少。總損失是所有虧損交易的金額加總（複利後），它告訴你「為了賺到這個報酬，過程中累計賠掉多少」。例如勤誠Python總損失約-4,263萬，代表資金規模變大後，每次虧損金額也放大——這是複利的另一面。</p></details>
+<details><summary>3. 最大回撤</summary><p>資金從高點跌到低點的最大幅度，是你實際要承受的痛苦。66檔最佳參數回撤中位數約-42%：即使參數是事後挑的，過程中仍要忍受腰斬級下跌。回撤-50%需要+100%才回本。</p></details>
+<details><summary>4. 勝率</summary><p>趨勢跟隨策略勝率通常只有35–55%，靠少數大賺交易覆蓋多次小賠。勝率高不代表好，要看賺賠比與回撤一起。</p></details>
+<details><summary>5. 為什麼Python與TradingView差這麼多？</summary><p>三個原因：(1)資料起始日不同，早期低價段影響複利巨大；(2)分割/減資/權息處理不同，FinMind原始價未還原，TradingView有調整；(3)成交假設不同（收盤價成交 vs 次根開盤）。結論：Python只做篩選假設，採用前逐檔在TradingView驗證。</p></details>
+<details><summary>6. 8/25半倉+8%停損統一版</summary><p>所有股票用同一組參數（快8/慢25）、只下半倉、跌破進場價8%停損。54/66檔正報酬、中位數約+100.8%。統一參數沒有逐檔挑選，誠實度較高；半倉+停損把回撤壓到中位數約-33%。它仍是歷史回測，未來不保證。</p></details>
+<details><summary>7. 訊號欄</summary><p>「持有」表示2026-12-11收盤時該檔最佳參數快線在慢線上方；「空手」表示下方。這只是參數狀態，不是建議買賣。</p></details>
+</section>
+
+<section><h2>✅ TradingView抽驗結果（以此為準）</h2>
+<ul>
+<li><b>台光電2383 14/173</b>：+26,052%，回撤-29.6%，19筆，勝率57.9%，總損失-1,053萬，目前空手</li>
+<li><b>勤誠8210 15/28</b>：+250%，回撤-25.9%，34筆，勝率47.1%，總損失-156萬</li>
+<li><b>信驊5274 80/85</b>：+800%，回撤-30.7%，30筆，勝率60%，總損失-204萬</li>
+</ul></section>
+
+<section><h2>📋 66檔完整表格</h2>
+<input id="q" placeholder="🔍 搜尋代號或名稱，例如 5904 或 寶雅" oninput="filterRows()">
+<div class="wrap"><table id="t"><thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>最佳快/慢</th><th>總報酬</th><th>最大回撤</th><th>交易</th><th>勝率</th><th>總損失(元)</th><th>8/25半倉停損</th><th>其回撤</th><th>訊號</th></tr></thead><tbody><tr data-name='2383 台光電'><td>2383</td><td>台光電</td><td>3590</td><td>14/173</td><td class='pos'>38,858.1%</td><td class='neg'>-55.9%</td><td>23</td><td>56.5%</td><td class='neg'>-11,689,594</td><td>905.9%</td><td class='neg'>-29.4%</td><td>⚪空手</td></tr>
+<tr data-name='8210 勤誠'><td>8210</td><td>勤誠</td><td>410</td><td>15/28</td><td class='pos'>10,576.8%</td><td class='neg'>-41.2%</td><td>83</td><td>44.6%</td><td class='neg'>-42,627,971</td><td>529.8%</td><td class='neg'>-31.0%</td><td>⚪空手</td></tr>
+<tr data-name='5274 信驊'><td>5274</td><td>信驊</td><td>10725</td><td>80/85</td><td class='pos'>9,463.3%</td><td class='neg'>-53.5%</td><td>50</td><td>62.0%</td><td class='neg'>-28,460,941</td><td>210.2%</td><td class='neg'>-37.0%</td><td>⚪空手</td></tr>
+<tr data-name='3563 牧德'><td>3563</td><td>牧德</td><td>494.5</td><td>80/83</td><td class='pos'>9,119.9%</td><td class='neg'>-59.1%</td><td>61</td><td>45.9%</td><td class='neg'>-80,611,841</td><td>524.9%</td><td class='neg'>-26.7%</td><td>⚪空手</td></tr>
+<tr data-name='2404 漢唐'><td>2404</td><td>漢唐</td><td>880</td><td>188/227</td><td class='pos'>6,974.9%</td><td class='neg'>-39.3%</td><td>12</td><td>58.3%</td><td class='neg'>-10,774,590</td><td>304.9%</td><td class='neg'>-22.3%</td><td>🟢持有</td></tr>
+<tr data-name='2059 川湖'><td>2059</td><td>川湖</td><td>5875</td><td>35/104</td><td class='pos'>5,097.3%</td><td class='neg'>-51.1%</td><td>25</td><td>52.0%</td><td class='neg'>-1,766,784</td><td>132.8%</td><td class='neg'>-39.6%</td><td>⚪空手</td></tr>
+<tr data-name='1477 聚陽'><td>1477</td><td>聚陽</td><td>267.5</td><td>8/114</td><td class='pos'>4,931.5%</td><td class='neg'>-30.2%</td><td>32</td><td>56.2%</td><td class='neg'>-11,186,469</td><td>162.5%</td><td class='neg'>-26.7%</td><td>🟢持有</td></tr>
+<tr data-name='8299 群聯'><td>8299</td><td>群聯</td><td>1540</td><td>72/84</td><td class='pos'>4,867.8%</td><td class='neg'>-71.2%</td><td>44</td><td>52.3%</td><td class='neg'>-10,316,088</td><td>477.1%</td><td class='neg'>-26.9%</td><td>⚪空手</td></tr>
+<tr data-name='1476 儒鴻'><td>1476</td><td>儒鴻</td><td>394</td><td>166/171</td><td class='pos'>4,536.6%</td><td class='neg'>-35.1%</td><td>46</td><td>52.2%</td><td class='neg'>-19,411,635</td><td>171.6%</td><td class='neg'>-48.3%</td><td>🟢持有</td></tr>
+<tr data-name='3293 鈊象'><td>3293</td><td>鈊象</td><td>785</td><td>31/104</td><td class='pos'>4,360.7%</td><td class='neg'>-61.1%</td><td>25</td><td>52.0%</td><td class='neg'>-26,743,897</td><td>480.0%</td><td class='neg'>-31.9%</td><td>🟢持有</td></tr>
+<tr data-name='2308 台達電'><td>2308</td><td>台達電</td><td>955</td><td>19/151</td><td class='pos'>3,997.7%</td><td class='neg'>-40.7%</td><td>15</td><td>53.3%</td><td class='neg'>-3,514,514</td><td>139.8%</td><td class='neg'>-35.9%</td><td>⚪空手</td></tr>
+<tr data-name='1215 卜蜂'><td>1215</td><td>卜蜂</td><td>103</td><td>11/91</td><td class='pos'>3,726.9%</td><td class='neg'>-25.1%</td><td>34</td><td>50.0%</td><td class='neg'>-14,952,361</td><td>135.7%</td><td class='neg'>-33.9%</td><td>⚪空手</td></tr>
+<tr data-name='3529 力旺'><td>3529</td><td>力旺</td><td>3095</td><td>104/139</td><td class='pos'>3,427.8%</td><td class='neg'>-58.4%</td><td>24</td><td>54.2%</td><td class='neg'>-10,806,223</td><td>307.0%</td><td class='neg'>-38.0%</td><td>⚪空手</td></tr>
+<tr data-name='2049 上銀'><td>2049</td><td>上銀</td><td>287.5</td><td>8/41</td><td class='pos'>3,210.0%</td><td class='neg'>-45.6%</td><td>66</td><td>40.9%</td><td class='neg'>-60,578,841</td><td>282.0%</td><td class='neg'>-42.9%</td><td>🟢持有</td></tr>
+<tr data-name='3008 大立光'><td>3008</td><td>大立光</td><td>3895</td><td>29/48</td><td class='pos'>2,715.1%</td><td class='neg'>-52.3%</td><td>61</td><td>47.5%</td><td class='neg'>-28,931,960</td><td>195.2%</td><td class='neg'>-27.0%</td><td>⚪空手</td></tr>
+<tr data-name='2330 台積電'><td>2330</td><td>台積電</td><td>2010</td><td>117/297</td><td class='pos'>2,642.3%</td><td class='neg'>-30.8%</td><td>7</td><td>71.4%</td><td class='neg'>-76,576</td><td>102.1%</td><td class='neg'>-25.4%</td><td>🟢持有</td></tr>
+<tr data-name='2454 聯發科'><td>2454</td><td>聯發科</td><td>3485</td><td>9/28</td><td class='pos'>2,494.9%</td><td class='neg'>-47.8%</td><td>95</td><td>46.3%</td><td class='neg'>-14,918,716</td><td>353.5%</td><td class='neg'>-31.6%</td><td>🟢持有</td></tr>
+<tr data-name='5536 聖暉'><td>5536</td><td>聖暉</td><td>687</td><td>95/99</td><td class='pos'>2,454.1%</td><td class='neg'>-43.1%</td><td>43</td><td>58.1%</td><td class='neg'>-9,545,320</td><td>178.6%</td><td class='neg'>-21.1%</td><td>⚪空手</td></tr>
+<tr data-name='1707 葡萄王'><td>1707</td><td>葡萄王</td><td>77.1</td><td>69/101</td><td class='pos'>2,260.5%</td><td class='neg'>-58.8%</td><td>24</td><td>54.2%</td><td class='neg'>-10,384,553</td><td>133.5%</td><td class='neg'>-41.4%</td><td>⚪空手</td></tr>
+<tr data-name='5234 達興材料'><td>5234</td><td>達興材料</td><td>207</td><td>10/28</td><td class='pos'>2,255.4%</td><td class='neg'>-50.0%</td><td>64</td><td>48.4%</td><td class='neg'>-14,537,754</td><td>263.0%</td><td class='neg'>-34.3%</td><td>⚪空手</td></tr>
+<tr data-name='5434 崇越'><td>5434</td><td>崇越</td><td>394.5</td><td>78/93</td><td class='pos'>1,924.1%</td><td class='neg'>-44.5%</td><td>38</td><td>60.5%</td><td class='neg'>-4,309,157</td><td>91.9%</td><td class='neg'>-41.5%</td><td>🟢持有</td></tr>
+<tr data-name='3023 信邦'><td>3023</td><td>信邦</td><td>296.5</td><td>177/231</td><td class='pos'>1,488.3%</td><td class='neg'>-38.6%</td><td>13</td><td>84.6%</td><td class='neg'>-604,857</td><td>88.2%</td><td class='neg'>-33.4%</td><td>🟢持有</td></tr>
+<tr data-name='3034 聯詠'><td>3034</td><td>聯詠</td><td>429.5</td><td>12/30</td><td class='pos'>1,411.7%</td><td class='neg'>-42.4%</td><td>93</td><td>40.9%</td><td class='neg'>-23,777,924</td><td>23.7%</td><td class='neg'>-37.1%</td><td>⚪空手</td></tr>
+<tr data-name='9910 豐泰'><td>9910</td><td>豐泰</td><td>54.7</td><td>107/151</td><td class='pos'>1,342.1%</td><td class='neg'>-34.0%</td><td>19</td><td>57.9%</td><td class='neg'>-6,311,579</td><td>14.5%</td><td class='neg'>-54.0%</td><td>⚪空手</td></tr>
+<tr data-name='6206 飛捷'><td>6206</td><td>飛捷</td><td>104</td><td>9/27</td><td class='pos'>1,198.8%</td><td class='neg'>-36.2%</td><td>102</td><td>38.2%</td><td class='neg'>-13,057,722</td><td>266.2%</td><td class='neg'>-22.0%</td><td>⚪空手</td></tr>
+<tr data-name='1580 新麥'><td>1580</td><td>新麥</td><td>93</td><td>89/207</td><td class='pos'>1,093.0%</td><td class='neg'>-27.4%</td><td>10</td><td>70.0%</td><td class='neg'>-1,220,825</td><td>78.2%</td><td class='neg'>-27.4%</td><td>⚪空手</td></tr>
+<tr data-name='2707 晶華'><td>2707</td><td>晶華</td><td>166</td><td>11/24</td><td class='pos'>1,087.5%</td><td class='neg'>-46.4%</td><td>123</td><td>35.8%</td><td class='neg'>-29,140,714</td><td>332.4%</td><td class='neg'>-29.5%</td><td>⚪空手</td></tr>
+<tr data-name='8109 博大'><td>8109</td><td>博大</td><td>123.5</td><td>14/83</td><td class='pos'>1,031.9%</td><td class='neg'>-35.7%</td><td>39</td><td>43.6%</td><td class='neg'>-5,537,409</td><td>161.4%</td><td class='neg'>-15.8%</td><td>⚪空手</td></tr>
+<tr data-name='2207 和泰車'><td>2207</td><td>和泰車</td><td>540</td><td>90/276</td><td class='pos'>860.8%</td><td class='neg'>-52.5%</td><td>8</td><td>75.0%</td><td class='neg'>-257,816</td><td>105.2%</td><td class='neg'>-34.8%</td><td>🟢持有</td></tr>
+<tr data-name='3213 茂訊'><td>3213</td><td>茂訊</td><td>103</td><td>75/82</td><td class='pos'>851.4%</td><td class='neg'>-57.9%</td><td>62</td><td>51.6%</td><td class='neg'>-8,594,971</td><td>130.4%</td><td class='neg'>-28.4%</td><td>⚪空手</td></tr>
+<tr data-name='5904 寶雅'><td>5904</td><td>寶雅</td><td>67.5</td><td>12/29</td><td class='pos'>826.2%</td><td class='neg'>-39.5%</td><td>97</td><td>43.3%</td><td class='neg'>-14,831,374</td><td>170.6%</td><td class='neg'>-27.0%</td><td>⚪空手</td></tr>
+<tr data-name='9914 美利達'><td>9914</td><td>美利達</td><td>58.5</td><td>197/226</td><td class='pos'>820.7%</td><td class='neg'>-52.0%</td><td>13</td><td>46.2%</td><td class='neg'>-8,556,507</td><td>100.3%</td><td class='neg'>-35.4%</td><td>⚪空手</td></tr>
+<tr data-name='1537 廣隆'><td>1537</td><td>廣隆</td><td>111.5</td><td>18/141</td><td class='pos'>814.3%</td><td class='neg'>-47.1%</td><td>23</td><td>34.8%</td><td class='neg'>-5,689,783</td><td>149.4%</td><td class='neg'>-30.9%</td><td>⚪空手</td></tr>
+<tr data-name='2474 可成'><td>2474</td><td>可成</td><td>200.5</td><td>14/33</td><td class='pos'>806.2%</td><td class='neg'>-56.8%</td><td>87</td><td>40.2%</td><td class='neg'>-23,750,606</td><td>103.3%</td><td class='neg'>-36.7%</td><td>🟢持有</td></tr>
+<tr data-name='1773 勝一'><td>1773</td><td>勝一</td><td>134</td><td>76/207</td><td class='pos'>787.5%</td><td class='neg'>-42.5%</td><td>6</td><td>100.0%</td><td class='neg'>0</td><td>22.0%</td><td class='neg'>-25.7%</td><td>⚪空手</td></tr>
+<tr data-name='2395 研華'><td>2395</td><td>研華</td><td>649</td><td>182/193</td><td class='pos'>784.7%</td><td class='neg'>-36.0%</td><td>27</td><td>66.7%</td><td class='neg'>-2,440,160</td><td>32.7%</td><td class='neg'>-30.2%</td><td>🟢持有</td></tr>
+<tr data-name='2640 大車隊'><td>2640</td><td>大車隊</td><td>138.5</td><td>5/32</td><td class='pos'>766.4%</td><td class='neg'>-35.3%</td><td>66</td><td>39.4%</td><td class='neg'>-7,841,818</td><td>107.9%</td><td class='neg'>-30.3%</td><td>🟢持有</td></tr>
+<tr data-name='1232 大統益'><td>1232</td><td>大統益</td><td>176</td><td>57/90</td><td class='pos'>744.8%</td><td class='neg'>-26.7%</td><td>35</td><td>57.1%</td><td class='neg'>-2,482,538</td><td>101.4%</td><td class='neg'>-19.6%</td><td>🟢持有</td></tr>
+<tr data-name='9941 裕融'><td>9941</td><td>裕融</td><td>67.7</td><td>14/31</td><td class='pos'>706.9%</td><td class='neg'>-40.6%</td><td>82</td><td>40.2%</td><td class='neg'>-9,307,079</td><td>108.9%</td><td class='neg'>-34.3%</td><td>⚪空手</td></tr>
+<tr data-name='1590 亞德客-KY'><td>1590</td><td>亞德客-KY</td><td>930</td><td>72/74</td><td class='pos'>706.4%</td><td class='neg'>-46.2%</td><td>90</td><td>51.1%</td><td class='neg'>-10,136,035</td><td>65.7%</td><td class='neg'>-30.4%</td><td>⚪空手</td></tr>
+<tr data-name='2385 群光'><td>2385</td><td>群光</td><td>94.5</td><td>37/92</td><td class='pos'>661.2%</td><td class='neg'>-46.0%</td><td>27</td><td>44.4%</td><td class='neg'>-4,603,331</td><td>-9.9%</td><td class='neg'>-50.6%</td><td>⚪空手</td></tr>
+<tr data-name='9942 茂順'><td>9942</td><td>茂順</td><td>109</td><td>95/240</td><td class='pos'>636.1%</td><td class='neg'>-37.6%</td><td>11</td><td>63.6%</td><td class='neg'>-1,040,797</td><td>56.9%</td><td class='neg'>-21.9%</td><td>⚪空手</td></tr>
+<tr data-name='6263 普萊德'><td>6263</td><td>普萊德</td><td>160.5</td><td>26/173</td><td class='pos'>613.7%</td><td class='neg'>-37.5%</td><td>15</td><td>60.0%</td><td class='neg'>-755,383</td><td>102.4%</td><td class='neg'>-22.9%</td><td>⚪空手</td></tr>
+<tr data-name='1227 佳格'><td>1227</td><td>佳格</td><td>22.95</td><td>51/77</td><td class='pos'>613.6%</td><td class='neg'>-51.0%</td><td>38</td><td>39.5%</td><td class='neg'>-9,296,936</td><td>84.2%</td><td class='neg'>-38.0%</td><td>⚪空手</td></tr>
+<tr data-name='8114 振樺電'><td>8114</td><td>振樺電</td><td>144.5</td><td>57/168</td><td class='pos'>574.6%</td><td class='neg'>-51.8%</td><td>14</td><td>42.9%</td><td class='neg'>-3,536,131</td><td>6.3%</td><td class='neg'>-51.6%</td><td>⚪空手</td></tr>
+<tr data-name='8083 瑞穎'><td>8083</td><td>瑞穎</td><td>152.5</td><td>15/272</td><td class='pos'>548.5%</td><td class='neg'>-25.4%</td><td>12</td><td>41.7%</td><td class='neg'>-1,479,101</td><td>60.9%</td><td class='neg'>-33.4%</td><td>⚪空手</td></tr>
+<tr data-name='1723 中碳'><td>1723</td><td>中碳</td><td>68.7</td><td>73/87</td><td class='pos'>532.0%</td><td class='neg'>-27.3%</td><td>36</td><td>50.0%</td><td class='neg'>-3,640,192</td><td>17.3%</td><td class='neg'>-33.7%</td><td>⚪空手</td></tr>
+<tr data-name='1565 精華'><td>1565</td><td>精華</td><td>80.8</td><td>46/209</td><td class='pos'>428.7%</td><td class='neg'>-39.9%</td><td>9</td><td>44.4%</td><td class='neg'>-1,839,853</td><td>94.0%</td><td class='neg'>-39.3%</td><td>⚪空手</td></tr>
+<tr data-name='1216 統一'><td>1216</td><td>統一</td><td>78.4</td><td>45/124</td><td class='pos'>373.4%</td><td class='neg'>-32.3%</td><td>20</td><td>55.0%</td><td class='neg'>-1,628,157</td><td>-33.1%</td><td class='neg'>-55.2%</td><td>🟢持有</td></tr>
+<tr data-name='6146 耕興'><td>6146</td><td>耕興</td><td>202</td><td>10/75</td><td class='pos'>319.5%</td><td class='neg'>-52.1%</td><td>47</td><td>34.0%</td><td class='neg'>-7,311,948</td><td>23.7%</td><td class='neg'>-33.5%</td><td>🟢持有</td></tr>
+<tr data-name='3130 一零四'><td>3130</td><td>一零四</td><td>207</td><td>197/229</td><td class='pos'>297.2%</td><td class='neg'>-30.3%</td><td>15</td><td>60.0%</td><td class='neg'>-566,756</td><td>-13.5%</td><td class='neg'>-33.1%</td><td>⚪空手</td></tr>
+<tr data-name='6505 台塑化'><td>6505</td><td>台塑化</td><td>77.5</td><td>106/156</td><td class='pos'>291.0%</td><td class='neg'>-46.3%</td><td>17</td><td>29.4%</td><td class='neg'>-892,538</td><td>-45.5%</td><td class='neg'>-59.4%</td><td>🟢持有</td></tr>
+<tr data-name='5903 全家'><td>5903</td><td>全家</td><td>188.5</td><td>97/102</td><td class='pos'>274.9%</td><td class='neg'>-30.1%</td><td>67</td><td>47.8%</td><td class='neg'>-2,691,902</td><td>31.2%</td><td class='neg'>-25.1%</td><td>⚪空手</td></tr>
+<tr data-name='8446 華研'><td>8446</td><td>華研</td><td>80.4</td><td>10/21</td><td class='pos'>252.3%</td><td class='neg'>-41.5%</td><td>82</td><td>41.5%</td><td class='neg'>-4,971,408</td><td>59.5%</td><td class='neg'>-23.2%</td><td>🟢持有</td></tr>
+<tr data-name='3045 台灣大'><td>3045</td><td>台灣大</td><td>128</td><td>112/142</td><td class='pos'>250.7%</td><td class='neg'>-39.5%</td><td>25</td><td>52.0%</td><td class='neg'>-1,907,159</td><td>-28.8%</td><td class='neg'>-37.8%</td><td>🟢持有</td></tr>
+<tr data-name='8416 實威'><td>8416</td><td>實威</td><td>168</td><td>24/50</td><td class='pos'>247.5%</td><td class='neg'>-47.0%</td><td>34</td><td>41.2%</td><td class='neg'>-2,947,108</td><td>-7.1%</td><td class='neg'>-48.8%</td><td>⚪空手</td></tr>
+<tr data-name='6281 全國電'><td>6281</td><td>全國電</td><td>48.2</td><td>47/87</td><td class='pos'>241.5%</td><td class='neg'>-26.6%</td><td>25</td><td>56.0%</td><td class='neg'>-1,066,577</td><td>-20.7%</td><td class='neg'>-43.9%</td><td>⚪空手</td></tr>
+<tr data-name='9921 巨大'><td>9921</td><td>巨大</td><td>78.1</td><td>49/88</td><td class='pos'>213.2%</td><td class='neg'>-65.9%</td><td>30</td><td>56.7%</td><td class='neg'>-4,396,743</td><td>-29.4%</td><td class='neg'>-56.7%</td><td>⚪空手</td></tr>
+<tr data-name='6202 盛群'><td>6202</td><td>盛群</td><td>40.75</td><td>17/27</td><td class='pos'>186.1%</td><td class='neg'>-59.3%</td><td>108</td><td>41.7%</td><td class='neg'>-7,420,845</td><td>46.2%</td><td class='neg'>-43.2%</td><td>⚪空手</td></tr>
+<tr data-name='2912 統一超'><td>2912</td><td>統一超</td><td>203.5</td><td>192/285</td><td class='pos'>185.2%</td><td class='neg'>-26.6%</td><td>11</td><td>72.7%</td><td class='neg'>-382,447</td><td>-54.5%</td><td class='neg'>-58.9%</td><td>⚪空手</td></tr>
+<tr data-name='2412 中華電'><td>2412</td><td>中華電</td><td>168.5</td><td>73/86</td><td class='pos'>174.9%</td><td class='neg'>-22.0%</td><td>42</td><td>54.8%</td><td class='neg'>-903,808</td><td>-5.7%</td><td class='neg'>-23.2%</td><td>🟢持有</td></tr>
+<tr data-name='6803 崑鼎'><td>6803</td><td>崑鼎</td><td>245.5</td><td>107/122</td><td class='pos'>144.5%</td><td class='neg'>-40.5%</td><td>30</td><td>50.0%</td><td class='neg'>-1,174,596</td><td>16.8%</td><td class='neg'>-26.2%</td><td>⚪空手</td></tr>
+<tr data-name='3611 鼎翰'><td>3611</td><td>鼎翰</td><td>178</td><td>6/22</td><td class='pos'>141.7%</td><td class='neg'>-51.8%</td><td>116</td><td>36.2%</td><td class='neg'>-7,131,153</td><td>45.0%</td><td class='neg'>-25.0%</td><td>🟢持有</td></tr>
+<tr data-name='9917 中保科'><td>9917</td><td>中保科</td><td>105.5</td><td>191/264</td><td class='pos'>45.4%</td><td class='neg'>-50.7%</td><td>15</td><td>46.7%</td><td class='neg'>-483,527</td><td>-29.7%</td><td class='neg'>-33.7%</td><td>🟢持有</td></tr>
+<tr data-name='5287 數字'><td>5287</td><td>數字</td><td>119</td><td>75/85</td><td class='pos'>18.5%</td><td class='neg'>-33.6%</td><td>36</td><td>41.7%</td><td class='neg'>-1,095,176</td><td>-43.4%</td><td class='neg'>-51.6%</td><td>⚪空手</td></tr>
+<tr data-name='8422 可寧衛'><td>8422</td><td>可寧衛</td><td>22.85</td><td>151/154</td><td class='pos'>-30.0%</td><td class='neg'>-57.5%</td><td>49</td><td>40.8%</td><td class='neg'>-811,717</td><td>149.9%</td><td class='neg'>-25.3%</td><td>⚪空手</td></tr>
 </tbody></table></div>
-<p><a href="index.html">← 回看板首頁</a> · <a href="prices.html">股價週期圖</a></p>
-</body></html>
+<p>點欄位標題可排序。手機上表格可左右滑動。</p></section>
+</main>
+<script>
+function filterRows(){const q=document.getElementById('q').value.trim();document.querySelectorAll('#t tbody tr').forEach(tr=>tr.style.display=tr.dataset.name.includes(q)?'':'none')}
+document.querySelectorAll('#t th').forEach((th,i)=>th.onclick=()=>{const tb=document.querySelector('#t tbody');const rows=[...tb.rows];const num=s=>parseFloat(s.replace(/[^0-9.-]/g,''))||0;rows.sort((a,b)=>num(b.cells[i].textContent)-num(a.cells[i].textContent));rows.forEach(r=>tb.appendChild(r))});
+</script></body></html>
