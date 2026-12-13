@@ -425,6 +425,14 @@ def main():
     open(os.path.join(REPO_ROOT, "pr_body.md"), "w", encoding="utf-8").write(body)
     open(os.path.join(REPO_ROOT, "pr_date.txt"), "w", encoding="utf-8").write(stub)
     print(f"✓ 產生 {out}（{plabel}｜估值偏低{nlow}檔｜對帳待查{nrecon}檔｜價格命中{sum(1 for r in rows if r['price'])}/{len(rows)}）")
+    if PERIOD == "daily":
+        # 順手更新全部股價與週/月/季/年序列（prices.json），由既有每日 workflow 一併發布；
+        # 失敗只警告，不影響每日研究發佈。
+        try:
+            import fetch_prices
+            fetch_prices.main()
+        except BaseException as e:
+            print(f"⚠️ prices.json 更新失敗（不影響每日研究發佈）：{e!r}")
 
 if __name__=="__main__":
     main()
