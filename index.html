@@ -136,8 +136,20 @@
   ul.strat li{margin-bottom:6px;}ul.strat b{color:var(--goldlt);}
 /*==ANALYSIS_CSS_END==*/
 </style>
-</head>
-<body>
+<style id="unav-css">.unav{position:sticky;top:0;z-index:999;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:8px;background:rgba(20,24,32,.92);backdrop-filter:blur(6px)}.unav a{color:#dbe4f0;text-decoration:none;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;font-size:15px}.unav a.on{background:#2f6fed;color:#fff;font-weight:700}.dyn-card{border:1px solid #d8dee9;border-radius:14px;padding:16px;margin:16px auto;max-width:1100px;background:#fff;color:#17202b}.dyn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.dyn-grid b{font-size:22px;display:block}.up{color:#c0392b}.dn{color:#1e8449}.dyn-card table{width:100%;border-collapse:collapse}.dyn-card td,.dyn-card th{padding:8px;border-bottom:1px solid #e5e9f0;text-align:left}@media(prefers-color-scheme:dark){.dyn-card{background:#161c26;color:#e6edf7;border-color:#2a3446}.dyn-card td,.dyn-card th{border-color:#2a3446}}</style></head>
+<body><nav class="unav" aria-label="站內分頁"><a href="index.html" class="on">🏠 首頁</a><a href="prices.html" class="">📈 股價週期圖</a><a href="viewer.html" class="">📊 互動圖表</a><a href="backtest.html" class="">🔬 SMA回測</a><a href="strategy.html" class="">🧭 投資策略</a><a href="banini.html" class="">🙏 巴逆逆指標</a><a href="manual.html" class="">📖 操作手冊</a><a href="report.html" class="">📑 完整報告</a></nav><section class="dyn-card" id="dynOverview"><h2>📡 動態資料概覽（自動載入）</h2><p id="dynMeta">載入中…</p><div class="dyn-grid" id="dynStats"></div><h3>漲幅前5名</h3><div id="dynTop"></div><h3>跌幅前5名</h3><div id="dynBot"></div><p style="opacity:.75">圖表說明：漲跌家數與中位數反映66檔高ROE股票當日廣度；中位數為正代表多數股票上漲。前5名僅供觀察動能，不構成投資建議。資料來源FinMind未還原收盤價，分割會顯示大跌幅。</p></section>
+<script>
+fetch("research/_gen/prices.json").then(r=>r.json()).then(d=>{
+ const rows=Object.entries(d.stocks).map(([code,v])=>({code,...v})).filter(r=>typeof r.chgPct==="number");
+ const up=rows.filter(r=>r.chgPct>0).length,dn=rows.filter(r=>r.chgPct<0).length,flat=rows.length-up-dn;
+ const sorted=[...rows].sort((a,b)=>a.chgPct-b.chgPct);const med=sorted[Math.floor(sorted.length/2)].chgPct;
+ document.getElementById("dynMeta").textContent="資料日期 "+d.date+"｜共 "+rows.length+" 檔｜來源 "+(d.source||"FinMind");
+ document.getElementById("dynStats").innerHTML=[["上漲家數",up,"up"],["下跌家數",dn,"dn"],["平盤",flat,""],["中位數漲跌",med.toFixed(2)+"%",med>=0?"up":"dn"]].map(x=>`<div><span>${x[0]}</span><b class="${x[2]}">${x[1]}</b></div>`).join("");
+ const tbl=a=>"<table><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌%</th></tr>"+a.map(r=>`<tr><td>${r.code}</td><td>${r.name}</td><td>${r.price}</td><td class="${r.chgPct>=0?"up":"dn"}">${r.chgPct.toFixed(2)}%</td></tr>`).join("")+"</table>";
+ document.getElementById("dynTop").innerHTML=tbl([...rows].sort((a,b)=>b.chgPct-a.chgPct).slice(0,5));
+ document.getElementById("dynBot").innerHTML=tbl(sorted.slice(0,5));
+}).catch(e=>{document.getElementById("dynMeta").textContent="動態資料載入失敗，請稍後重新整理。";});
+</script>
 <header>
   <div class="htop">
     <div class="brand"><span class="logo"><i style="height:7px"></i><i style="height:11px"></i><i style="height:15px"></i></span><b>全球高ROE</b> 行動看板</div>
