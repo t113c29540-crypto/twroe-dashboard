@@ -1,31 +1,19 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>策略1：高ROE品質+中長多</title><style>body{font-family:system-ui;padding:20px;max-width:900px;margin:auto;line-height:1.7}pre{background:#111;color:#d6e4ff;padding:16px;overflow:auto;border-radius:12px}</style></head><body>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>策略1綜合分析：高ROE+EPS年增+低負債</title>
+<style>body{font-family:system-ui;padding:16px;max-width:1150px;margin:auto;line-height:1.6}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;border-bottom:1px solid #ddd;text-align:right}th{cursor:pointer;background:#eef2f8}td:nth-child(2),th:nth-child(2){text-align:left}tr.pass3{background:#e6f7e6;font-weight:600}.null{color:#999}input{padding:10px;width:min(320px,90%);font-size:16px}@media(prefers-color-scheme:dark){body{background:#12161f;color:#e6edf7}th{background:#1d2636}th,td{border-color:#2a3446}tr.pass3{background:#17301c}}</style></head><body>
 <nav><a href="index.html">🏠 首頁</a> | <a href="backtest.html">🔬 SMA回測</a> | <a href="strategy.html">🧭 投資策略</a></nav>
-<h1>策略1：高ROE品質＋中長多趨勢</h1><p>來源：證券App策略選股條件，部署為看板頁面與TradingView Pine腳本。</p>
-<h2>選股條件（基本面，先篩）</h2><ul><li>連續三年 ROE &gt; 20%</li><li>近四季有三季 EPS 年增 &gt; 10%</li><li>近四季有三季負債比 &lt; 30%</li></ul>
-<h2>進場條件（趨勢，後買）</h2><ul><li>智能「中長多」近似：SMA8上穿SMA25黃金交叉買進（半倉）</li><li>出場：死亡交叉，或進場價跌破8%停損</li><li>依據：66檔回測統一8/25半倉+8%停損，54/66為正、中位數約+100.8%（歷史不保證未來）</li></ul>
-<h2>避開</h2><ul><li>熱門頁急漲/漲停追高</li><li>不懂的題材概念股</li></ul>
-<h2>TradingView Pine腳本</h2><p>複製到Pine編輯器（Basic僅存1支，先備份寶雅v7）。基本面三條件Pine無法完整取得，先選股篩選再套趨勢腳本。</p>
-<pre>//@version=5
-strategy("策略1：高ROE品質+中長多趨勢", overlay=true, initial_capital=1000000, default_qty_type=strategy.percent_of_equity, default_qty_value=50)
-// 基本面條件（需在選股時確認，Pine僅能近似）：連續三年ROE>20%、近四季三季EPS年增>10%、負債比<30%
-// 趨勢條件：中長多 = 8/25 SMA黃金交叉（與66檔回測一致參數）
-fast = ta.sma(close, 8)
-slow = ta.sma(close, 25)
-plot(fast, "SMA8", color.orange)
-plot(slow, "SMA25", color.blue)
-longCond = ta.crossover(fast, slow)
-exitCond = ta.crossunder(fast, slow)
-var float entryPrice = na
-if longCond and strategy.position_size == 0
-    strategy.entry("Long", strategy.long)
-    entryPrice := close
-if strategy.position_size > 0 and not na(entryPrice) and close <= entryPrice * 0.92
-    strategy.close("Long", comment="停損8%")
-    entryPrice := na
-if exitCond and strategy.position_size > 0
-    strategy.close("Long", comment="死亡交叉")
-    entryPrice := na
-bgcolor(strategy.position_size > 0 ? color.new(color.green, 90) : na)
-alertcondition(longCond, title="策略1買進", message="策略1：8/25黃金交叉買進訊號")
-alertcondition(exitCond, title="策略1賣出", message="策略1：8/25死亡交叉賣出訊號")
-</pre><p>免責：策略整理與歷史回測說明，不構成投資建議。</p></body></html>
+<h1>策略1綜合分析（66檔交叉比對）</h1>
+<p id="meta">載入中…</p>
+<p><b>三條件各1分</b>：①ROE&gt;20% ②近四季有三季EPS年增&gt;10%（與去年同季比）③近四季有三季負債比&lt;30%（總負債/總資產）。排序先比分數，再比便宜程度（現價/便宜價，越低越便宜）。綠底=三條件全通過。點欄位標題可排序。</p>
+<p><b>圖表說明與限制</b>：EPS年增有基期效應（去年同季EPS低時年增易放大、負EPS不計算）；負債比有行業差異（零售/金融天然較高，30%門檻對通路股嚴苛）；便宜價為看板估值模型，非保證價。FinMind免費額度限制，部分股票資料抓取失敗顯示「資料不足」，分數僅計已知通過者，不代表未通過。進場仍須等趨勢訊號（SMA8/25黃金交叉），本頁不構成投資建議。</p>
+<input id="q" placeholder="搜尋代號或名稱…">
+<div style="overflow:auto"><table id="t"><thead><tr><th data-k="code">代號</th><th data-k="name">名稱</th><th data-k="score">分數</th><th data-k="price">現價</th><th data-k="cheap">便宜價</th><th data-k="priceCheap">價/便宜</th><th data-k="roe">ROE%</th><th>EPS年增(近4季%)</th><th>負債比(近4季%)</th><th>通過</th></tr></thead><tbody></tbody></table></div>
+<h2>TradingView Pine腳本（趨勢進場）</h2><p>基本面篩選後，對入選股套用SMA8/25半倉+8%停損腳本，腳本檔：<a href="strategy1.pine">strategy1.pine</a>（Basic僅存1支，先備份寶雅v7）。</p>
+<script>
+let rows=[];
+const fmt=(a,f)=>a&&a.length?a.map(f).join(" / "):'<span class="null">資料不足</span>';
+const passTxt=p=>[p.roe===null?"ROE?":p.roe?"ROE✓":"ROE✗",p.eps===null?"EPS?":p.eps?"EPS✓":"EPS✗",p.debt===null?"負債?":p.debt?"負債✓":"負債✗"].join(" ");
+function render(list){document.querySelector("#t tbody").innerHTML=list.map(x=>`<tr class="${x.score===3?"pass3":""}"><td>${x.code}</td><td>${x.name}</td><td>${x.score}/3</td><td>${x.price}</td><td>${x.cheap??"—"}</td><td>${x.priceCheap??"—"}</td><td>${x.roe??"—"}</td><td>${fmt(x.epsYoY,e=>e.yoy===null?"—":e.yoy)}</td><td>${fmt(x.debtRatio,e=>e.ratio)}</td><td>${passTxt(x.pass)}</td></tr>`).join("");}
+fetch("strategy1.json").then(r=>r.json()).then(d=>{rows=d.stocks;document.getElementById("meta").textContent=`股價資料日期 ${d.date}｜產生 ${d.generated}｜來源 ${d.source}｜${d.note||""}`;render(rows);}).catch(()=>document.getElementById("meta").textContent="資料載入失敗，請稍後重新整理。");
+document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim();render(rows.filter(x=>x.code.includes(q)||x.name.includes(q)));});
+document.querySelectorAll("th[data-k]").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;rows.sort((a,b)=>(a[k]>b[k]?1:-1));render(rows);}));
+</script></body></html>

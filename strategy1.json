@@ -1,0 +1,3076 @@
+{
+ "date": "2026-12-11",
+ "generated": "2026-12-15",
+ "source": "FinMind EPS/Liabilities_per + valuations.json",
+ "stocks": [
+  {
+   "code": "8416",
+   "name": "實威",
+   "price": 168.0,
+   "chgPct": 1.82,
+   "roe": 25.5,
+   "cheap": 180.7,
+   "fair": 193.5,
+   "per": 10.69,
+   "priceCheap": 0.93,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 5.12,
+     "yoy": 18.2
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 3.36,
+     "yoy": 19.1
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 3.23,
+     "yoy": 27.7
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 4.01,
+     "yoy": 34.1
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 21.22
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 16.57
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 26.97
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 16.2
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": true,
+    "debt": true
+   },
+   "score": 3,
+   "dataComplete": true
+  },
+  {
+   "code": "2059",
+   "name": "川湖",
+   "price": 5875.0,
+   "chgPct": -9.96,
+   "roe": 56.7,
+   "cheap": 3243.7,
+   "fair": 4185.7,
+   "per": 21.71,
+   "priceCheap": 1.811,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 36.88,
+     "yoy": 63.0
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 36.58,
+     "yoy": 38.8
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 74.38,
+     "yoy": 1053.2
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 122.79,
+     "yoy": 266.0
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 20.12
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 20.2
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 28.35
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 20.05
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": true,
+    "debt": true
+   },
+   "score": 3,
+   "dataComplete": true
+  },
+  {
+   "code": "8299",
+   "name": "群聯",
+   "price": 1540.0,
+   "chgPct": -7.51,
+   "roe": 64.0,
+   "cheap": 2352.0,
+   "fair": 2760.8,
+   "per": 4.45,
+   "priceCheap": 0.655,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 22.08,
+     "yoy": 89.7
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 68.8,
+     "yoy": 1144.1
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 118.57,
+     "yoy": 3193.6
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 138.0,
+     "yoy": 1183.7
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 29.91
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 47.45
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 47.31
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 49.62
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": true,
+    "debt": false
+   },
+   "score": 2,
+   "dataComplete": true
+  },
+  {
+   "code": "1476",
+   "name": "儒鴻",
+   "price": 394.0,
+   "chgPct": 1.29,
+   "roe": 21.8,
+   "cheap": 454.8,
+   "fair": 649.8,
+   "per": 16.1,
+   "priceCheap": 0.866,
+   "epsYoY": [],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 15.41
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 25.39
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 24.0
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 16.78
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": null,
+    "debt": true
+   },
+   "score": 2,
+   "dataComplete": false
+  },
+  {
+   "code": "3130",
+   "name": "一零四",
+   "price": 207.0,
+   "chgPct": -1.66,
+   "roe": 33.0,
+   "cheap": 208.5,
+   "fair": 238.9,
+   "per": 11.93,
+   "priceCheap": 0.993,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 2.74,
+     "yoy": 14.6
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 3.57,
+     "yoy": 11.9
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 6.03,
+     "yoy": 33.7
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 5.0,
+     "yoy": 17.4
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 56.89
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 54.32
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 64.02
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 57.97
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": true,
+    "debt": false
+   },
+   "score": 2,
+   "dataComplete": true
+  },
+  {
+   "code": "8083",
+   "name": "瑞穎",
+   "price": 152.5,
+   "chgPct": -1.29,
+   "roe": 35.5,
+   "cheap": 150.5,
+   "fair": 173.6,
+   "per": 12.54,
+   "priceCheap": 1.013,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 2.76,
+     "yoy": 46.0
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 2.74,
+     "yoy": 45.0
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 3.57,
+     "yoy": 26.1
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 3.08,
+     "yoy": 32.8
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 28.54
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 20.82
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 41.38
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 33.28
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": true,
+    "debt": false
+   },
+   "score": 2,
+   "dataComplete": true
+  },
+  {
+   "code": "6206",
+   "name": "飛捷",
+   "price": 104.0,
+   "chgPct": -2.8,
+   "roe": 25.9,
+   "cheap": 102.1,
+   "fair": 126.7,
+   "per": 10.19,
+   "priceCheap": 1.019,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 1.57,
+     "yoy": -28.0
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 2.51,
+     "yoy": 10.6
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 3.42,
+     "yoy": 128.0
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 2.72,
+     "yoy": 74.4
+    }
+   ],
+   "debtRatio": [],
+   "pass": {
+    "roe": true,
+    "eps": true,
+    "debt": null
+   },
+   "score": 2,
+   "dataComplete": false
+  },
+  {
+   "code": "5904",
+   "name": "寶雅",
+   "price": 67.5,
+   "chgPct": -4.26,
+   "roe": 46.3,
+   "cheap": 65.0,
+   "fair": 79.1,
+   "per": 18.75,
+   "priceCheap": 1.038,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 8.98,
+     "yoy": 25.6
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 9.3,
+     "yoy": 24.3
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 8.15,
+     "yoy": 46.1
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 0.95,
+     "yoy": -87.5
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 74.39
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 80.49
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 78.94
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 75.2
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": true,
+    "debt": false
+   },
+   "score": 2,
+   "dataComplete": true
+  },
+  {
+   "code": "6202",
+   "name": "盛群",
+   "price": 40.75,
+   "chgPct": -4.79,
+   "roe": 9.3,
+   "cheap": 36.5,
+   "fair": 42.4,
+   "per": 23.97,
+   "priceCheap": 1.116,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 0.14,
+     "yoy": 1300.0
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 0.3,
+     "yoy": -25.0
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 0.64,
+     "yoy": 540.0
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 0.61,
+     "yoy": 408.3
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 28.32
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 25.14
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 29.68
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 26.15
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": true,
+    "debt": true
+   },
+   "score": 2,
+   "dataComplete": true
+  },
+  {
+   "code": "8109",
+   "name": "博大",
+   "price": 123.5,
+   "chgPct": -1.59,
+   "roe": 20.9,
+   "cheap": 102.2,
+   "fair": 119.9,
+   "per": 14.95,
+   "priceCheap": 1.208,
+   "epsYoY": [],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 21.18
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 31.24
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 22.91
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 20.91
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": null,
+    "debt": true
+   },
+   "score": 2,
+   "dataComplete": false
+  },
+  {
+   "code": "1232",
+   "name": "大統益",
+   "price": 176.0,
+   "chgPct": 2.33,
+   "roe": 27.6,
+   "cheap": 136.7,
+   "fair": 162.8,
+   "per": 16.84,
+   "priceCheap": 1.287,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 2.41,
+     "yoy": 8.6
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 2.33,
+     "yoy": 20.7
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 2.38,
+     "yoy": 19.0
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 3.32,
+     "yoy": 73.8
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 38.63
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 38.02
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 46.42
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 40.68
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": true,
+    "debt": false
+   },
+   "score": 2,
+   "dataComplete": true
+  },
+  {
+   "code": "5434",
+   "name": "崇越",
+   "price": 394.5,
+   "chgPct": -8.04,
+   "roe": 25.7,
+   "cheap": 246.0,
+   "fair": 306.6,
+   "per": 12.55,
+   "priceCheap": 1.604,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 6.36,
+     "yoy": 31.4
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 6.86,
+     "yoy": 39.7
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 7.92,
+     "yoy": 65.7
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 10.39,
+     "yoy": 80.7
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 51.72
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 55.57
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 53.86
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 53.47
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": true,
+    "debt": false
+   },
+   "score": 2,
+   "dataComplete": true
+  },
+  {
+   "code": "2330",
+   "name": "台積電",
+   "price": 2010.0,
+   "chgPct": -4.74,
+   "roe": 36.4,
+   "cheap": 1136.1,
+   "fair": 1343.6,
+   "per": 20.46,
+   "priceCheap": 1.769,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 19.51,
+     "yoy": 35.0
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 22.08,
+     "yoy": 58.3
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 27.25,
+     "yoy": 77.4
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 29.43,
+     "yoy": 68.7
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 31.16
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 31.5
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 30.94
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 29.94
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": true,
+    "debt": false
+   },
+   "score": 2,
+   "dataComplete": true
+  },
+  {
+   "code": "6263",
+   "name": "普萊德",
+   "price": 160.5,
+   "chgPct": -5.31,
+   "roe": 34.2,
+   "cheap": 86.5,
+   "fair": 104.1,
+   "per": 17.2,
+   "priceCheap": 1.855,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 2.42,
+     "yoy": 3.4
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 2.1,
+     "yoy": 0.0
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 2.44,
+     "yoy": 26.4
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 2.36,
+     "yoy": 26.2
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 20.3
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 20.44
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 39.02
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 22.81
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": false,
+    "debt": true
+   },
+   "score": 2,
+   "dataComplete": true
+  },
+  {
+   "code": "3293",
+   "name": "鈊象",
+   "price": 785.0,
+   "chgPct": -4.03,
+   "roe": 69.3,
+   "cheap": 385.9,
+   "fair": 534.0,
+   "per": 17.12,
+   "priceCheap": 2.034,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 10.61,
+     "yoy": 16.3
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 11.18,
+     "yoy": 20.0
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 11.59,
+     "yoy": 33.5
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 12.46,
+     "yoy": 25.9
+    }
+   ],
+   "debtRatio": [],
+   "pass": {
+    "roe": true,
+    "eps": true,
+    "debt": null
+   },
+   "score": 2,
+   "dataComplete": false
+  },
+  {
+   "code": "5536",
+   "name": "聖暉",
+   "price": 687.0,
+   "chgPct": -5.76,
+   "roe": 31.0,
+   "cheap": 314.3,
+   "fair": 408.2,
+   "per": 15.38,
+   "priceCheap": 2.186,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 8.07,
+     "yoy": 34.5
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 12.76,
+     "yoy": 146.3
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 10.97,
+     "yoy": 57.8
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 12.86,
+     "yoy": 56.4
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 53.01
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 56.73
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 55.52
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 55.83
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": true,
+    "debt": false
+   },
+   "score": 2,
+   "dataComplete": true
+  },
+  {
+   "code": "3563",
+   "name": "牧德",
+   "price": 494.5,
+   "chgPct": -9.6,
+   "roe": 20.5,
+   "cheap": 206.5,
+   "fair": 290.7,
+   "per": 26.51,
+   "priceCheap": 2.395,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 2.52,
+     "yoy": -13.4
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 4.61,
+     "yoy": -11.7
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 5.19,
+     "yoy": 23.9
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 5.12,
+     "yoy": 32.6
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 15.85
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 29.36
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 28.21
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 23.74
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": false,
+    "debt": true
+   },
+   "score": 2,
+   "dataComplete": true
+  },
+  {
+   "code": "3529",
+   "name": "力旺",
+   "price": 3095.0,
+   "chgPct": -3.88,
+   "roe": 57.6,
+   "cheap": 836.8,
+   "fair": 1462.6,
+   "per": 97.2,
+   "priceCheap": 3.699,
+   "epsYoY": [],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 18.68
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 19.64
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 43.12
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 16.78
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": null,
+    "debt": true
+   },
+   "score": 2,
+   "dataComplete": false
+  },
+  {
+   "code": "2383",
+   "name": "台光電",
+   "price": 3590.0,
+   "chgPct": -9.57,
+   "roe": 45.5,
+   "cheap": 568.5,
+   "fair": 800.8,
+   "per": 38.46,
+   "priceCheap": 6.315,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 10.44,
+     "yoy": 36.1
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 14.9,
+     "yoy": 48.9
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 27.55,
+     "yoy": 175.0
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 40.47,
+     "yoy": 261.7
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 53.26
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 63.41
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 63.23
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 62.09
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": true,
+    "debt": false
+   },
+   "score": 2,
+   "dataComplete": true
+  },
+  {
+   "code": "6505",
+   "name": "台塑化",
+   "price": 77.5,
+   "chgPct": -7.41,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 0.54,
+     "yoy": 285.7
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 2.14,
+     "yoy": 448.7
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 2.18,
+     "yoy": null
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 2.76,
+     "yoy": 206.7
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 13.26
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 17.92
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 16.6
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 12.57
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": true,
+    "debt": true
+   },
+   "score": 2,
+   "dataComplete": true
+  },
+  {
+   "code": "1707",
+   "name": "葡萄王",
+   "price": 77.1,
+   "chgPct": 0.92,
+   "roe": 10.1,
+   "cheap": 139.7,
+   "fair": 215.9,
+   "per": 10.74,
+   "priceCheap": 0.552,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 3.0,
+     "yoy": -0.7
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 1.18,
+     "yoy": -15.7
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 1.57,
+     "yoy": -13.7
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 1.43,
+     "yoy": -28.5
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 23.33
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 23.5
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 22.65
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 16.49
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": true
+   },
+   "score": 1,
+   "dataComplete": true
+  },
+  {
+   "code": "2912",
+   "name": "統一超",
+   "price": 203.5,
+   "chgPct": -1.45,
+   "roe": 26.2,
+   "cheap": 300.4,
+   "fair": 330.6,
+   "per": 18.23,
+   "priceCheap": 0.677,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 2.22,
+     "yoy": 2.3
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 2.97,
+     "yoy": 6.5
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 3.06,
+     "yoy": 4.8
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 2.91,
+     "yoy": 2.1
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 81.91
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 80.62
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 83.11
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 81.99
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": false,
+    "debt": false
+   },
+   "score": 1,
+   "dataComplete": true
+  },
+  {
+   "code": "8114",
+   "name": "振樺電",
+   "price": 144.5,
+   "chgPct": -6.47,
+   "roe": 13.8,
+   "cheap": 189.3,
+   "fair": 262.1,
+   "per": 10.97,
+   "priceCheap": 0.763,
+   "epsYoY": [],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 25.35
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 29.6
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 38.04
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 29.96
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": null,
+    "debt": true
+   },
+   "score": 1,
+   "dataComplete": false
+  },
+  {
+   "code": "2707",
+   "name": "晶華",
+   "price": 166.0,
+   "chgPct": -1.78,
+   "roe": 44.1,
+   "cheap": 210.9,
+   "fair": 274.5,
+   "per": 11.38,
+   "priceCheap": 0.787,
+   "epsYoY": [],
+   "debtRatio": [],
+   "pass": {
+    "roe": true,
+    "eps": null,
+    "debt": null
+   },
+   "score": 1,
+   "dataComplete": false
+  },
+  {
+   "code": "1590",
+   "name": "亞德客-KY",
+   "price": 930.0,
+   "chgPct": -5.2,
+   "roe": 19.2,
+   "cheap": 1150.0,
+   "fair": 1505.3,
+   "per": 16.67,
+   "priceCheap": 0.809,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 11.64,
+     "yoy": 29.2
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 13.35,
+     "yoy": 37.9
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 16.55,
+     "yoy": 62.4
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 14.23,
+     "yoy": 35.5
+    }
+   ],
+   "debtRatio": [],
+   "pass": {
+    "roe": false,
+    "eps": true,
+    "debt": null
+   },
+   "score": 1,
+   "dataComplete": false
+  },
+  {
+   "code": "3213",
+   "name": "茂訊",
+   "price": 103.0,
+   "chgPct": -0.96,
+   "roe": 15.0,
+   "cheap": 114.6,
+   "fair": 132.6,
+   "per": 9.48,
+   "priceCheap": 0.899,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 1.32,
+     "yoy": -21.9
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 2.59,
+     "yoy": -8.5
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 3.02,
+     "yoy": 411.9
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 3.93,
+     "yoy": 47.7
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 22.15
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 22.8
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 30.04
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 21.12
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": true
+   },
+   "score": 1,
+   "dataComplete": true
+  },
+  {
+   "code": "2207",
+   "name": "和泰車",
+   "price": 540.0,
+   "chgPct": 1.89,
+   "roe": 24.6,
+   "cheap": 570.8,
+   "fair": 808.5,
+   "per": 13.19,
+   "priceCheap": 0.946,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 9.07,
+     "yoy": 14.1
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 7.95,
+     "yoy": 2.8
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 13.62,
+     "yoy": 91.8
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 10.29,
+     "yoy": 2.6
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 76.25
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 77.85
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 77.58
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 75.67
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": false,
+    "debt": false
+   },
+   "score": 1,
+   "dataComplete": true
+  },
+  {
+   "code": "9917",
+   "name": "中保科",
+   "price": 105.5,
+   "chgPct": -0.47,
+   "roe": 23.2,
+   "cheap": 105.4,
+   "fair": 114.4,
+   "per": 15.89,
+   "priceCheap": 1.001,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 1.78,
+     "yoy": 11.3
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 1.6,
+     "yoy": 0.6
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 1.75,
+     "yoy": 4.8
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 1.75,
+     "yoy": 1.2
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 53.99
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 52.85
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 58.36
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 55.09
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": false,
+    "debt": false
+   },
+   "score": 1,
+   "dataComplete": true
+  },
+  {
+   "code": "3045",
+   "name": "台灣大",
+   "price": 128.0,
+   "chgPct": 1.19,
+   "roe": 19.0,
+   "cheap": 113.7,
+   "fair": 136.0,
+   "per": 23.27,
+   "priceCheap": 1.126,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 1.28,
+     "yoy": 12.3
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 1.37,
+     "yoy": 13.2
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 1.49,
+     "yoy": 36.7
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 1.4,
+     "yoy": 17.6
+    }
+   ],
+   "debtRatio": [],
+   "pass": {
+    "roe": false,
+    "eps": true,
+    "debt": null
+   },
+   "score": 1,
+   "dataComplete": false
+  },
+  {
+   "code": "2640",
+   "name": "大車隊",
+   "price": 138.5,
+   "chgPct": -1.77,
+   "roe": 28.1,
+   "cheap": 121.5,
+   "fair": 141.1,
+   "per": 13.47,
+   "priceCheap": 1.14,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 2.5,
+     "yoy": -0.8
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 2.36,
+     "yoy": 9.8
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 2.49,
+     "yoy": 13.7
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 2.92,
+     "yoy": 34.6
+    }
+   ],
+   "debtRatio": [],
+   "pass": {
+    "roe": true,
+    "eps": false,
+    "debt": null
+   },
+   "score": 1,
+   "dataComplete": false
+  },
+  {
+   "code": "3034",
+   "name": "聯詠",
+   "price": 429.5,
+   "chgPct": -3.27,
+   "roe": 26.4,
+   "cheap": 354.4,
+   "fair": 428.7,
+   "per": 13.22,
+   "priceCheap": 1.212,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 6.07,
+     "yoy": -23.1
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 6.19,
+     "yoy": -28.4
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 10.4,
+     "yoy": 69.4
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 9.99,
+     "yoy": 66.2
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 30.43
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 30.62
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 42.09
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 33.43
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": false,
+    "debt": false
+   },
+   "score": 1,
+   "dataComplete": true
+  },
+  {
+   "code": "6146",
+   "name": "耕興",
+   "price": 202.0,
+   "chgPct": -2.88,
+   "roe": 24.0,
+   "cheap": 162.2,
+   "fair": 234.4,
+   "per": 16.89,
+   "priceCheap": 1.245,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 2.85,
+     "yoy": -1.7
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 2.97,
+     "yoy": 4.2
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 3.07,
+     "yoy": 20.4
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 3.07,
+     "yoy": 21.3
+    }
+   ],
+   "debtRatio": [],
+   "pass": {
+    "roe": true,
+    "eps": false,
+    "debt": null
+   },
+   "score": 1,
+   "dataComplete": false
+  },
+  {
+   "code": "1477",
+   "name": "聚陽",
+   "price": 267.5,
+   "chgPct": -1.65,
+   "roe": 28.1,
+   "cheap": 195.7,
+   "fair": 263.8,
+   "per": 17.66,
+   "priceCheap": 1.367,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 3.52,
+     "yoy": -10.2
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 4.35,
+     "yoy": -15.5
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 3.3,
+     "yoy": 32.0
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 3.97,
+     "yoy": 14.1
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 40.7
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 46.49
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 42.05
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 42.14
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": false,
+    "debt": false
+   },
+   "score": 1,
+   "dataComplete": true
+  },
+  {
+   "code": "8210",
+   "name": "勤誠",
+   "price": 410.0,
+   "chgPct": -9.59,
+   "roe": 35.3,
+   "cheap": 292.3,
+   "fair": 332.3,
+   "per": 10.75,
+   "priceCheap": 1.403,
+   "epsYoY": [],
+   "debtRatio": [],
+   "pass": {
+    "roe": true,
+    "eps": null,
+    "debt": null
+   },
+   "score": 1,
+   "dataComplete": false
+  },
+  {
+   "code": "2395",
+   "name": "研華",
+   "price": 649.0,
+   "chgPct": -3.71,
+   "roe": 27.4,
+   "cheap": 420.3,
+   "fair": 515.0,
+   "per": 32.86,
+   "priceCheap": 1.544,
+   "epsYoY": [],
+   "debtRatio": [],
+   "pass": {
+    "roe": true,
+    "eps": null,
+    "debt": null
+   },
+   "score": 1,
+   "dataComplete": false
+  },
+  {
+   "code": "1773",
+   "name": "勝一",
+   "price": 134.0,
+   "chgPct": -3.6,
+   "roe": 21.2,
+   "cheap": 84.2,
+   "fair": 114.6,
+   "per": 15.55,
+   "priceCheap": 1.591,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 1.8,
+     "yoy": -2.7
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 2.02,
+     "yoy": 6.3
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 2.36,
+     "yoy": 48.4
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 2.44,
+     "yoy": 33.3
+    }
+   ],
+   "debtRatio": [],
+   "pass": {
+    "roe": true,
+    "eps": false,
+    "debt": null
+   },
+   "score": 1,
+   "dataComplete": false
+  },
+  {
+   "code": "2308",
+   "name": "台達電",
+   "price": 955.0,
+   "chgPct": -8.61,
+   "roe": 27.2,
+   "cheap": 519.7,
+   "fair": 624.7,
+   "per": 28.68,
+   "priceCheap": 1.838,
+   "epsYoY": [],
+   "debtRatio": [],
+   "pass": {
+    "roe": true,
+    "eps": null,
+    "debt": null
+   },
+   "score": 1,
+   "dataComplete": false
+  },
+  {
+   "code": "2404",
+   "name": "漢唐",
+   "price": 880.0,
+   "chgPct": -8.9,
+   "roe": 62.4,
+   "cheap": 430.3,
+   "fair": 536.1,
+   "per": 11.82,
+   "priceCheap": 2.045,
+   "epsYoY": [],
+   "debtRatio": [],
+   "pass": {
+    "roe": true,
+    "eps": null,
+    "debt": null
+   },
+   "score": 1,
+   "dataComplete": false
+  },
+  {
+   "code": "5234",
+   "name": "達興材料",
+   "price": 207.0,
+   "chgPct": -6.76,
+   "roe": 25.3,
+   "cheap": 99.1,
+   "fair": 121.0,
+   "per": 23.63,
+   "priceCheap": 2.089,
+   "epsYoY": [],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 31.02
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 41.63
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 31.51
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 32.29
+    }
+   ],
+   "pass": {
+    "roe": true,
+    "eps": null,
+    "debt": false
+   },
+   "score": 1,
+   "dataComplete": false
+  },
+  {
+   "code": "5274",
+   "name": "信驊",
+   "price": 10725.0,
+   "chgPct": -9.99,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 31.69,
+     "yoy": 27.0
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 37.41,
+     "yoy": 59.5
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 44.27,
+     "yoy": 165.9
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 48.13,
+     "yoy": 49.8
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 26.74
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 51.72
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 45.44
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 32.73
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": true,
+    "debt": false
+   },
+   "score": 1,
+   "dataComplete": true
+  },
+  {
+   "code": "3008",
+   "name": "大立光",
+   "price": 3895.0,
+   "chgPct": -8.89,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 50.35,
+     "yoy": -22.6
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 46.63,
+     "yoy": -3.4
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 35.7,
+     "yoy": 361.8
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 39.62,
+     "yoy": -25.3
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 13.55
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 17.56
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 14.43
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 12.65
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": true
+   },
+   "score": 1,
+   "dataComplete": true
+  },
+  {
+   "code": "1565",
+   "name": "精華",
+   "price": 80.8,
+   "chgPct": -1.94,
+   "roe": 5.4,
+   "cheap": 185.9,
+   "fair": 421.5,
+   "per": 11.68,
+   "priceCheap": 0.435,
+   "epsYoY": [],
+   "debtRatio": [],
+   "pass": {
+    "roe": false,
+    "eps": null,
+    "debt": null
+   },
+   "score": 0,
+   "dataComplete": false
+  },
+  {
+   "code": "9941",
+   "name": "裕融",
+   "price": 67.7,
+   "chgPct": -2.17,
+   "roe": 11.2,
+   "cheap": 113.5,
+   "fair": 124.5,
+   "per": 9.87,
+   "priceCheap": 0.596,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 1.88,
+     "yoy": 27.0
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 1.82,
+     "yoy": -8.5
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 2.05,
+     "yoy": 6.8
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 2.0,
+     "yoy": -3.8
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 85.62
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 85.28
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 85.93
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 85.81
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": true
+  },
+  {
+   "code": "1580",
+   "name": "新麥",
+   "price": 93.0,
+   "chgPct": -0.75,
+   "roe": 16.3,
+   "cheap": 137.1,
+   "fair": 165.0,
+   "per": 8.54,
+   "priceCheap": 0.678,
+   "epsYoY": [],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 25.85
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 31.06
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 30.98
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 31.65
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": null,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": false
+  },
+  {
+   "code": "3611",
+   "name": "鼎翰",
+   "price": 178.0,
+   "chgPct": -0.28,
+   "roe": 14.6,
+   "cheap": 248.5,
+   "fair": 318.3,
+   "per": 8.86,
+   "priceCheap": 0.716,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 5.73,
+     "yoy": 99.7
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 4.56,
+     "yoy": 17.8
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 5.11,
+     "yoy": 7.1
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 4.68,
+     "yoy": -11.0
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 57.35
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 56.63
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 54.69
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 55.25
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": true
+  },
+  {
+   "code": "6281",
+   "name": "全國電",
+   "price": 48.2,
+   "chgPct": -0.62,
+   "roe": 13.1,
+   "cheap": 61.4,
+   "fair": 67.5,
+   "per": 12.65,
+   "priceCheap": 0.785,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 0.65,
+     "yoy": -4.4
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 1.13,
+     "yoy": 2.7
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 1.13,
+     "yoy": 0.0
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 0.9,
+     "yoy": 9.8
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 67.92
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 73.4
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 72.06
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 68.98
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": true
+  },
+  {
+   "code": "5903",
+   "name": "全家",
+   "price": 188.5,
+   "chgPct": -0.26,
+   "roe": 19.5,
+   "cheap": 232.4,
+   "fair": 301.0,
+   "per": 23.13,
+   "priceCheap": 0.811,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 2.09,
+     "yoy": 3.5
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 1.23,
+     "yoy": -34.2
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 2.46,
+     "yoy": 56.7
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 2.38,
+     "yoy": 15.0
+    }
+   ],
+   "debtRatio": [],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": null
+   },
+   "score": 0,
+   "dataComplete": false
+  },
+  {
+   "code": "9910",
+   "name": "豐泰",
+   "price": 54.7,
+   "chgPct": -3.7,
+   "roe": 16.7,
+   "cheap": 66.2,
+   "fair": 127.5,
+   "per": 13.12,
+   "priceCheap": 0.826,
+   "epsYoY": [],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 47.19
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 45.25
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 51.08
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 50.02
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": null,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": false
+  },
+  {
+   "code": "2385",
+   "name": "群光",
+   "price": 94.5,
+   "chgPct": -0.53,
+   "roe": 12.8,
+   "cheap": 107.5,
+   "fair": 122.3,
+   "per": 11.62,
+   "priceCheap": 0.879,
+   "epsYoY": [],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 48.23
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 54.77
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 52.04
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 48.51
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": null,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": false
+  },
+  {
+   "code": "6803",
+   "name": "崑鼎",
+   "price": 245.5,
+   "chgPct": -0.61,
+   "roe": 18.8,
+   "cheap": 262.2,
+   "fair": 307.7,
+   "per": 13.21,
+   "priceCheap": 0.936,
+   "epsYoY": [],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 54.16
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 60.61
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 58.07
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 57.43
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": null,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": false
+  },
+  {
+   "code": "9942",
+   "name": "茂順",
+   "price": 109.0,
+   "chgPct": -1.36,
+   "roe": 17.8,
+   "cheap": 107.4,
+   "fair": 127.0,
+   "per": 11.51,
+   "priceCheap": 1.015,
+   "epsYoY": [],
+   "debtRatio": [],
+   "pass": {
+    "roe": false,
+    "eps": null,
+    "debt": null
+   },
+   "score": 0,
+   "dataComplete": false
+  },
+  {
+   "code": "1537",
+   "name": "廣隆",
+   "price": 111.5,
+   "chgPct": -0.45,
+   "roe": 16.0,
+   "cheap": 105.8,
+   "fair": 130.9,
+   "per": 13.04,
+   "priceCheap": 1.054,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 2.19,
+     "yoy": -13.1
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 2.11,
+     "yoy": -14.2
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 1.9,
+     "yoy": 53.2
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 2.34,
+     "yoy": 13.6
+    }
+   ],
+   "debtRatio": [],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": null
+   },
+   "score": 0,
+   "dataComplete": false
+  },
+  {
+   "code": "8422",
+   "name": "可寧衛",
+   "price": 22.85,
+   "chgPct": -1.93,
+   "roe": 14.6,
+   "cheap": 21.4,
+   "fair": 23.7,
+   "per": 19.53,
+   "priceCheap": 1.068,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": -9.18,
+     "yoy": -375.7
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 0.21,
+     "yoy": -94.7
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 0.34,
+     "yoy": -91.6
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 0.42,
+     "yoy": -83.1
+    }
+   ],
+   "debtRatio": [],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": null
+   },
+   "score": 0,
+   "dataComplete": false
+  },
+  {
+   "code": "5287",
+   "name": "數字",
+   "price": 119.0,
+   "chgPct": -2.06,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 4.01,
+     "yoy": 25.3
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 2.97,
+     "yoy": 3.5
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 4.71,
+     "yoy": 38.9
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 3.4,
+     "yoy": -7.4
+    }
+   ],
+   "debtRatio": [],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": null
+   },
+   "score": 0,
+   "dataComplete": false
+  },
+  {
+   "code": "8446",
+   "name": "華研",
+   "price": 80.4,
+   "chgPct": -0.74,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 1.69,
+     "yoy": -6.6
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 1.78,
+     "yoy": -46.5
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 2.07,
+     "yoy": -30.5
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 2.55,
+     "yoy": 10.4
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 23.49
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 35.43
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 31.57
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 26.97
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": true
+  },
+  {
+   "code": "1723",
+   "name": "中碳",
+   "price": 68.7,
+   "chgPct": -4.18,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 0.51,
+     "yoy": -50.5
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 0.77,
+     "yoy": -18.1
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 1.3,
+     "yoy": 94.0
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 0.93,
+     "yoy": 75.5
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 31.68
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 30.11
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 32.06
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 31.5
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": true
+  },
+  {
+   "code": "3023",
+   "name": "信邦",
+   "price": 296.5,
+   "chgPct": 0.0,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 2.96,
+     "yoy": -3.0
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 3.6,
+     "yoy": -6.5
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 3.76,
+     "yoy": 19.0
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 3.79,
+     "yoy": 24.3
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 48.46
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 45.52
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 52.87
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 52.93
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": true
+  },
+  {
+   "code": "1227",
+   "name": "佳格",
+   "price": 22.95,
+   "chgPct": -1.29,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 0.39,
+     "yoy": -25.0
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 0.52,
+     "yoy": 33.3
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 0.28,
+     "yoy": 115.4
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 0.15,
+     "yoy": -63.4
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 31.89
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 28.4
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 40.08
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 38.93
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": true
+  },
+  {
+   "code": "9921",
+   "name": "巨大",
+   "price": 78.1,
+   "chgPct": -3.34,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": -0.47,
+     "yoy": null
+    },
+    {
+     "date": "2026-03-31",
+     "eps": -0.51,
+     "yoy": -154.3
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 1.62,
+     "yoy": 237.5
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 0.85,
+     "yoy": -4.5
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 46.93
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 48.26
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 48.95
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 48.01
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": true
+  },
+  {
+   "code": "9914",
+   "name": "美利達",
+   "price": 58.5,
+   "chgPct": -3.62,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": -0.8,
+     "yoy": null
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 1.09,
+     "yoy": -22.1
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 1.06,
+     "yoy": -19.7
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 0.59,
+     "yoy": -71.8
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 43.69
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 43.46
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 44.19
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 41.2
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": true
+  },
+  {
+   "code": "1215",
+   "name": "卜蜂",
+   "price": 103.0,
+   "chgPct": -0.48,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 2.45,
+     "yoy": 7.5
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 1.26,
+     "yoy": -47.1
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 1.97,
+     "yoy": -23.6
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 2.23,
+     "yoy": -25.4
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 59.56
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 66.08
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 65.34
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 64.58
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": true
+  },
+  {
+   "code": "2454",
+   "name": "聯發科",
+   "price": 3485.0,
+   "chgPct": -8.17,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 44.98
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 46.07
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 45.06
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 50.94
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": null,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": false
+  },
+  {
+   "code": "1216",
+   "name": "統一",
+   "price": 78.4,
+   "chgPct": -0.38,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [
+    {
+     "date": "2025-12-31",
+     "eps": 0.52,
+     "yoy": -5.5
+    },
+    {
+     "date": "2026-03-31",
+     "eps": 1.15,
+     "yoy": 26.4
+    },
+    {
+     "date": "2026-06-30",
+     "eps": 1.41,
+     "yoy": 45.4
+    },
+    {
+     "date": "2026-09-30",
+     "eps": 1.14,
+     "yoy": 7.5
+    }
+   ],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 71.43
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 70.13
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 72.24
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 71.13
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": false,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": true
+  },
+  {
+   "code": "2474",
+   "name": "可成",
+   "price": 200.5,
+   "chgPct": -1.23,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [],
+   "debtRatio": [
+    {
+     "date": "2025-12-31",
+     "ratio": 35.88
+    },
+    {
+     "date": "2026-03-31",
+     "ratio": 36.79
+    },
+    {
+     "date": "2026-06-30",
+     "ratio": 38.16
+    },
+    {
+     "date": "2026-09-30",
+     "ratio": 42.23
+    }
+   ],
+   "pass": {
+    "roe": false,
+    "eps": null,
+    "debt": false
+   },
+   "score": 0,
+   "dataComplete": false
+  },
+  {
+   "code": "2049",
+   "name": "上銀",
+   "price": 287.5,
+   "chgPct": -9.87,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [],
+   "debtRatio": [],
+   "pass": {
+    "roe": false,
+    "eps": null,
+    "debt": null
+   },
+   "score": 0,
+   "dataComplete": false
+  },
+  {
+   "code": "2412",
+   "name": "中華電",
+   "price": 168.5,
+   "chgPct": -0.3,
+   "roe": null,
+   "cheap": null,
+   "fair": null,
+   "per": null,
+   "priceCheap": null,
+   "epsYoY": [],
+   "debtRatio": [],
+   "pass": {
+    "roe": false,
+    "eps": null,
+    "debt": null
+   },
+   "score": 0,
+   "dataComplete": false
+  }
+ ],
+ "note": "FinMind免費額度限制，部分股票EPS/負債比抓取失敗標示null（資料不足），不計入通過；分數僅計已知通過條件。"
+}
