@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前50名台股高ROE分析 · 全球高ROE 行動看板</title>
+<style>
+:root{--gold:#C9A227;--goldlt:#E8C75A;--bg:#0E1726;--card:#172539;--line:#26384f;--tx:#E8ECF3;--mut:#8A97AC;--up:#E0403A;--down:#22A06B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+.unav{position:sticky;top:0;z-index:999;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:8px;background:rgba(20,24,32,.92)}
+.unav a{color:#dbe4f0;text-decoration:none;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;font-size:15px}
+.unav a.on{background:#2f6fed;color:#fff;font-weight:700}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:24px;margin:8px 0}.note{color:var(--mut);font-size:14px;line-height:1.7}
+input{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;width:min(360px,100%);margin:12px 0}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:1180px;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{cursor:pointer;user-select:none;color:var(--goldlt);position:sticky;top:0;background:var(--card)}
+td:nth-child(2),th:nth-child(2),td:nth-child(3),th:nth-child(3),td:last-child,th:last-child{text-align:left}
+.up{color:var(--up)}.dn{color:var(--down)}.mut{color:var(--mut)}
+.bar{position:relative;width:130px;height:8px;border-radius:4px;background:linear-gradient(90deg,#22A06B,#C9A227,#E0403A);display:inline-block;vertical-align:middle}
+.bar i{position:absolute;top:-3px;width:4px;height:14px;background:#fff;border-radius:2px;transform:translateX(-2px)}
+a{color:var(--goldlt);text-decoration:none}
+</style></head><body>
+<nav class="unav" aria-label="站內分頁"><a href="index.html">🏠 首頁</a><a href="top50.html" class="on">🏆 高ROE前50</a><a href="prices.html">📈 股價週期圖</a><a href="viewer.html">📊 互動圖表</a><a href="backtest.html">🔬 SMA回測</a><a href="strategy.html">🧭 投資策略</a><a href="banini.html">🙏 巴逆逆指標</a><a href="manual.html">📖 操作手冊</a><a href="report.html">📑 完整報告</a></nav>
+<div class="wrap">
+<h1>🏆 前50名台股高ROE分析</h1>
+<p class="note" id="meta">載入中…</p>
+<p class="note">圖表說明：以看板66檔中具ROE資料的50檔依近4季ROE排序。現價與漲跌每日由 prices.json 動態載入（GitHub Actions 平日16:00更新，開啟頁面即反映最新收盤）；ROE／便宜價／合理價來自 valuations.json（財報季更新），昂貴價＝合理價×1.25，近4季EPS與每股淨值由估值資料推算，本益比／股價淨值比以現價重算。價格位置條：左綠＝便宜價、右紅＝昂貴價，白線＝現價。殖利率現有資料未涵蓋，標「—」。本頁為資料整理，非投資建議。</p>
+<input id="q" type="search" placeholder="搜尋代號或名稱…" aria-label="搜尋">
+<div class="tblwrap"><table id="t"><thead><tr id="hr"></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">點欄位標題可排序。缺值標「—」，不以推測填補。</p>
+</div>
+<script>
+const COLS=[['rank','排名'],['code','代號'],['name','名稱'],['price','現價'],['chg','漲跌%'],['per','本益比'],['pbr','股價淨值比'],['yield','殖利率%'],['roe','ROE%'],['eps','近4季EPS'],['bvps','每股淨值'],['cheap','便宜價'],['fair','合理價'],['exp','昂貴價'],['pos','價格位置'],['advice','建議']];
+let rows=[],sortK='rank',asc=true;
+const fmt=(v,d=1)=>v==null||isNaN(v)?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+async function load(){
+ try{
+  const [p,v]=await Promise.all([fetch('research/_gen/prices.json?t='+Date.now()).then(r=>r.json()),fetch('research/_gen/valuations.json?t='+Date.now()).then(r=>r.json())]);
+  rows=Object.entries(v.v).map(([code,x])=>{
+   const s=p.stocks[code]||{};const price=s.price??null;
+   const eps=x.per?x.price/x.per:null,bvps=x.pbr?x.price/x.pbr:null,exp=x.fair?x.fair*1.25:null;
+   let advice='—';
+   if(price!=null&&x.cheap!=null&&x.fair!=null)advice=price<=x.cheap?'✓ 現價已低於便宜價，可分批買進':price<=x.fair?'◆ 介於便宜~合理價，合理區間':'↑ 高於合理價，建議等回檔';
+   return{code,name:s.name||code,price,chg:s.chgPct??null,per:price&&eps?price/eps:null,pbr:price&&bvps?price/bvps:null,yield:null,roe:x.roe,eps,bvps,cheap:x.cheap,fair:x.fair,exp,advice};
+  }).sort((a,b)=>(b.roe??-1e9)-(a.roe??-1e9)).slice(0,50);
+  rows.forEach((r,i)=>r.rank=i+1);
+  document.getElementById('meta').textContent=`現價資料日 ${p.date}（${p.source||'prices.json'}）｜ROE/估值資料日 ${v.date}｜共 ${rows.length} 檔（66檔中具ROE資料者）｜每日動態更新`;
+  render();
+ }catch(e){document.getElementById('meta').textContent='資料載入失敗，請稍後重新整理。';}
+}
+function render(){
+ const q=document.getElementById('q').value.trim();
+ let r=rows.filter(x=>!q||x.code.includes(q)||x.name.includes(q));
+ r=[...r].sort((a,b)=>{const x=a[sortK],y=b[sortK];if(typeof x==='string')return asc?x.localeCompare(y,'zh-TW'):y.localeCompare(x,'zh-TW');return asc?(x??-1e18)-(y??-1e18):(y??-1e18)-(x??-1e18);});
+ document.getElementById('hr').innerHTML=COLS.map(([k,l])=>`<th data-k="${k}">${l}${sortK===k?(asc?' ▲':' ▼'):''}</th>`).join('');
+ document.querySelectorAll('#hr th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)asc=!asc;else{sortK=k;asc=k==='rank'||k==='code'||k==='name';}render();});
+ document.getElementById('tb').innerHTML=r.map(x=>{
+  const pos=(x.price!=null&&x.cheap!=null&&x.exp>x.cheap)?Math.max(0,Math.min(100,(x.price-x.cheap)/(x.exp-x.cheap)*100)):null;
+  const cls=x.chg>0?'up':x.chg<0?'dn':'';
+  return `<tr><td>${x.rank}</td><td><a href="prices.html?code=${x.code}">${x.code}</a></td><td>${x.name}</td><td>${fmt(x.price,1)}</td><td class="${cls}">${x.chg==null?'—':(x.chg>0?'+':'')+fmt(x.chg,2)+'%'}</td><td>${fmt(x.per)}</td><td>${fmt(x.pbr,2)}</td><td>—</td><td><b>${fmt(x.roe)}</b></td><td>${fmt(x.eps,2)}</td><td>${fmt(x.bvps)}</td><td>${fmt(x.cheap)}</td><td>${fmt(x.fair)}</td><td>${fmt(x.exp)}</td><td>${pos==null?'—':`<span class="bar" title="現價 ${fmt(x.price)}／便宜 ${fmt(x.cheap)}／昂貴 ${fmt(x.exp)}"><i style="left:${pos}%"></i></span>`}</td><td>${x.advice}</td></tr>`;
+ }).join('')||'<tr><td colspan="16">查無符合股票</td></tr>';
+}
+document.getElementById('q').addEventListener('input',render);
+load();
+</script></body></html>
