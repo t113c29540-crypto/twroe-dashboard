@@ -1,6 +1,35 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>策略1綜合分析：高ROE+EPS年增+低負債</title>
-<style>body{font-family:system-ui;padding:16px;max-width:1150px;margin:auto;line-height:1.6}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;border-bottom:1px solid #ddd;text-align:right}th{cursor:pointer;background:#eef2f8}td:nth-child(2),th:nth-child(2){text-align:left}tr.pass3{background:#e6f7e6;font-weight:600}.null{color:#999}input{padding:10px;width:min(320px,90%);font-size:16px}@media(prefers-color-scheme:dark){body{background:#12161f;color:#e6edf7}th{background:#1d2636}th,td{border-color:#2a3446}tr.pass3{background:#17301c}}</style></head><body>
-<nav><a href="index.html">🏠 首頁</a> | <a href="backtest.html">🔬 SMA回測</a> | <a href="strategy.html">🧭 投資策略</a></nav>
+<style>body{font-family:system-ui;padding:16px;max-width:1150px;margin:auto;line-height:1.6}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;border-bottom:1px solid #ddd;text-align:right}th{cursor:pointer;background:#eef2f8}td:nth-child(2),th:nth-child(2){text-align:left}tr.pass3{background:#e6f7e6;font-weight:600}.null{color:#999}input{padding:10px;width:min(320px,90%);font-size:16px}@media(prefers-color-scheme:dark){body{background:#12161f;color:#e6edf7}th{background:#1d2636}th,td{border-color:#2a3446}tr.pass3{background:#17301c}}</style><style id="ds-v2">
+:root{--ds-bg:#0b1220;--ds-card:#141f33;--ds-line:#263750;--ds-tx:#e9eef7;--ds-mut:#9db0c9;--ds-acc:#3b82f6;--ds-gold:#e8c75a;--ds-r:14px}
+html{scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif!important;font-size:16px!important;line-height:1.7!important;color:var(--ds-tx)}
+h1{font-size:26px!important;line-height:1.35!important;letter-spacing:.02em}
+h2{font-size:20px!important;line-height:1.45!important}
+h3{font-size:17px!important;line-height:1.5!important}
+p,li,td,th,label,span,div{font-size:15px}
+small,.note,.muted,.sub{font-size:13.5px!important;line-height:1.65!important;color:var(--ds-mut)}
+table{font-size:14.5px!important;border-collapse:collapse}
+th,td{padding:10px 12px!important;line-height:1.55!important;white-space:nowrap}
+button,input,select,textarea{font-size:15px!important;min-height:44px;border-radius:10px}
+button{cursor:pointer;padding:10px 16px}
+a{min-height:44px}
+img,canvas,svg,video{max-width:100%}
+section,h1,h2,h3,[id]{scroll-margin-top:78px}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--ds-r);max-width:100%}
+.card,.panel,.box{border-radius:var(--ds-r)!important;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.unav{position:sticky!important;top:0;z-index:1000;display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(11,18,32,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--ds-line);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.unav-links{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;flex:1;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.unav-links::-webkit-scrollbar{display:none}
+.unav-links a{color:#dbe6f5;text-decoration:none;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;font-size:15px!important;flex:none;transition:background .15s}
+.unav-links a:hover{background:#1d2c47}
+.unav-links a.on{background:linear-gradient(135deg,#2f6fed,#3b82f6);color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(59,130,246,.45)}
+.unav-voice{display:flex;gap:6px;flex:none}
+.unav-voice button{min-height:44px;min-width:44px;padding:8px 12px;border:1px solid var(--ds-line);background:#16233a;color:var(--ds-tx);border-radius:999px;font-size:15px!important}
+.unav-voice button.rec{background:#b91c1c;color:#fff}
+.voice-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:1100;background:#16233a;color:var(--ds-tx);border:1px solid var(--ds-line);border-radius:999px;padding:12px 20px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;max-width:92vw;text-align:center}
+@media(max-width:640px){h1{font-size:22px!important}h2{font-size:18px!important}.unav-voice button{padding:8px 10px}.unav-voice .vt{display:none}}
+</style></head><body>
+<nav class="unav" aria-label="站內分頁"><div class="unav-links"><a href="index.html">🏠 首頁</a><a href="top50.html">🏆 高ROE前50</a><a href="prices.html">📈 股價週期圖</a><a href="viewer.html">📊 互動圖表</a><a href="backtest.html">🔬 SMA回測</a><a href="strategy.html">🧭 投資策略</a><a href="strategy1.html" class="on">🎯 策略1</a><a href="buffett.html">🎩 巴菲特選股</a><a href="banini.html">🙏 巴逆逆指標</a><a href="manual.html">📖 操作手冊</a><a href="report.html">📑 完整報告</a></div><div class="unav-voice"><button id="voice-search" aria-label="語音輸入查詢">🎤<span class="vt"> 語音查詢</span></button><button id="voice-speak" aria-label="語音說明">🔊<span class="vt"> 語音說明</span></button></div></nav>
 <h1>策略1綜合分析（66檔交叉比對）</h1>
 <p id="meta">載入中…</p>
 <p><b>三條件各1分</b>：①ROE&gt;20% ②近四季有三季EPS年增&gt;10%（與去年同季比）③近四季有三季負債比&lt;30%（總負債/總資產）。排序先比分數，再比便宜程度（現價/便宜價，越低越便宜）。綠底=三條件全通過。點欄位標題可排序。</p>
@@ -16,4 +45,40 @@ function render(list){document.querySelector("#t tbody").innerHTML=list.map(x=>`
 fetch("strategy1.json").then(r=>r.json()).then(d=>{rows=d.stocks;document.getElementById("meta").textContent=`股價資料日期 ${d.date}｜產生 ${d.generated}｜來源 ${d.source}｜${d.note||""}`;render(rows);}).catch(()=>document.getElementById("meta").textContent="資料載入失敗，請稍後重新整理。");
 document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim();render(rows.filter(x=>x.code.includes(q)||x.name.includes(q)));});
 document.querySelectorAll("th[data-k]").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;rows.sort((a,b)=>(a[k]>b[k]?1:-1));render(rows);}));
+</script><script id="voice-v2">
+(function(){
+document.querySelectorAll('table').forEach(function(t){if(!t.parentElement.classList.contains('tbl-scroll')&&!t.closest('.tblwrap')){var d=document.createElement('div');d.className='tbl-scroll';t.parentNode.insertBefore(d,t);d.appendChild(t);}});
+var toast=document.createElement('div');toast.className='voice-toast';document.body.appendChild(toast);
+function show(m,ms){toast.textContent=m;toast.style.display='block';clearTimeout(show._t);show._t=setTimeout(function(){toast.style.display='none'},ms||3500);}
+var PAGES={'首頁':'index.html','前五十':'top50.html','前50':'top50.html','排名':'top50.html','股價':'prices.html','週期':'prices.html','互動':'viewer.html','圖表':'viewer.html','回測':'backtest.html','投資策略':'strategy.html','策略一':'strategy1.html','策略1':'strategy1.html','巴菲特':'buffett.html','巴逆逆':'banini.html','手冊':'manual.html','報告':'report.html'};
+var mic=document.getElementById('voice-search'),spk=document.getElementById('voice-speak');
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(mic){if(!SR){mic.title='此瀏覽器不支援語音輸入，請用 Chrome 或 Edge';}
+mic.addEventListener('click',function(){
+ if(!SR){show('此瀏覽器不支援語音輸入，請改用 Chrome 或 Edge，或直接點選分頁查詢。',5000);return;}
+ var r=new SR();r.lang='zh-TW';r.interimResults=false;r.maxAlternatives=3;
+ mic.classList.add('rec');mic.textContent='🔴 聆聽中…';show('請說股票代號或名稱，例如「寶雅」或「五九零四」，或說分頁名稱。',6000);
+ r.onresult=function(e){var t=e.results[0][0].transcript.replace(/[\s，。,.]/g,'');show('聽到：「'+t+'」，查詢中…');
+  for(var k in PAGES){if(t.indexOf(k)>=0){location.href=PAGES[k];return;}}
+  var digits=t.replace(/[^0-9]/g,'');
+  fetch('research/_gen/prices.json').then(function(x){return x.json()}).then(function(d){
+   var st=d.stocks||{};var hit=null;
+   if(digits&&st[digits])hit=digits;
+   if(!hit){for(var c in st){if(st[c].name&&t.indexOf(st[c].name)>=0){hit=c;break;}}}
+   if(hit){show('找到 '+hit+' '+st[hit].name+'，開啟股價圖…');location.href='prices.html?code='+hit;}
+   else show('找不到「'+t+'」，請再說一次代號或名稱。',5000);
+  }).catch(function(){show('資料載入失敗，請稍後再試。',5000);});};
+ r.onerror=function(e){show('語音辨識失敗（'+e.error+'），請確認麥克風權限後再試。',5000);};
+ r.onend=function(){mic.classList.remove('rec');mic.innerHTML='🎤<span class="vt"> 語音查詢</span>';};
+ r.start();});}
+if(spk){spk.addEventListener('click',function(){
+ if(!('speechSynthesis' in window)){show('此瀏覽器不支援語音朗讀。',5000);return;}
+ if(speechSynthesis.speaking){speechSynthesis.cancel();spk.innerHTML='🔊<span class="vt"> 語音說明</span>';return;}
+ var u=new SpeechSynthesisUtterance(document.title.split('·')[0]+'。'+"策略一綜合分析。結合高ROE、EPS年增與低負債比三項條件篩選，並對照便宜價找相對低估標的。");
+ u.lang='zh-TW';u.rate=1;
+ var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf('zh')===0});
+ if(vs.length)u.voice=vs[0];
+ u.onend=function(){spk.innerHTML='🔊<span class="vt"> 語音說明</span>';};
+ spk.innerHTML='⏹<span class="vt"> 停止朗讀</span>';speechSynthesis.speak(u);});}
+})();
 </script></body></html>
