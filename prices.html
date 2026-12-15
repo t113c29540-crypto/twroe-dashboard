@@ -10,65 +10,102 @@ a{color:var(--goldlt);text-decoration:none}h1{font-size:21px;color:var(--gold);m
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 select{background:#0e1726;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:15px;flex:1;min-width:180px}
-.chip{border:1px solid var(--line);background:#0e1726;color:var(--tx);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+.chip{border:1px solid var(--line);background:#0e1726;color:var(--tx);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;min-height:44px}
 .chip.sel{background:var(--gold);color:#1a1407;font-weight:700;border-color:var(--gold)}
 .px{font-size:30px;font-weight:800}.up{color:var(--up)}.down{color:var(--down)}
 .meta{color:var(--mut);font-size:13px;line-height:1.8}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
 th{color:var(--goldlt)}td:first-child,th:first-child{text-align:left}
 svg{width:100%;height:auto;display:block}
-</style><style id="unav-css">.unav{position:sticky;top:0;z-index:999;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:8px;background:rgba(20,24,32,.92);backdrop-filter:blur(6px)}.unav a{color:#dbe4f0;text-decoration:none;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;font-size:15px}.unav a.on{background:#2f6fed;color:#fff;font-weight:700}.dyn-card{border:1px solid #d8dee9;border-radius:14px;padding:16px;margin:16px auto;max-width:1100px;background:#fff;color:#17202b}.dyn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.dyn-grid b{font-size:22px;display:block}.up{color:#c0392b}.dn{color:#1e8449}.dyn-card table{width:100%;border-collapse:collapse}.dyn-card td,.dyn-card th{padding:8px;border-bottom:1px solid #e5e9f0;text-align:left}@media(prefers-color-scheme:dark){.dyn-card{background:#161c26;color:#e6edf7;border-color:#2a3446}.dyn-card td,.dyn-card th{border-color:#2a3446}}</style></head><body><nav class="unav" aria-label="站內分頁"><a href="index.html" class="">🏠 首頁</a><a href="prices.html" class="on">📈 股價週期圖</a><a href="viewer.html" class="">📊 互動圖表</a><a href="backtest.html" class="">🔬 SMA回測</a><a href="strategy.html" class="">🧭 投資策略</a><a href="banini.html" class="">🙏 巴逆逆指標</a><a href="manual.html" class="">📖 操作手冊</a><a href="report.html" class="">📑 完整報告</a></nav><p class="chart-note" style="max-width:1100px;margin:12px auto;padding:0 16px;opacity:.85">圖表說明：週/月/季/年線為未還原收盤價連線，股票分割會出現斷崖式下跌（如寶雅2026/08），解讀長期趨勢時須留意；切換週期可比較短中長期方向。</p><div class="wrap">
+#chart{position:relative}
+#tip{position:absolute;pointer-events:none;background:rgba(10,16,28,.94);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;line-height:1.6;display:none;white-space:nowrap;z-index:5}
+</style><style id="unav-css">.unav{position:sticky;top:0;z-index:999;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:8px;background:rgba(20,24,32,.92);backdrop-filter:blur(6px)}.unav a{color:#dbe4f0;text-decoration:none;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;font-size:15px}.unav a.on{background:#2f6fed;color:#fff;font-weight:700}.dyn-card{border:1px solid #d8dee9;border-radius:14px;padding:16px;margin:16px auto;max-width:1100px;background:#fff;color:#17202b}.dyn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.dyn-grid b{font-size:22px;display:block}.up{color:#c0392b}.dn{color:#1e8449}.dyn-card table{width:100%;border-collapse:collapse}.dyn-card td,.dyn-card th{padding:8px;border-bottom:1px solid #e5e9f0;text-align:left}@media(prefers-color-scheme:dark){.dyn-card{background:#161c26;color:#e6edf7;border-color:#2a3446}.dyn-card td,.dyn-card th{border-color:#2a3446}}</style></head><body><nav class="unav" aria-label="站內分頁"><a href="index.html" class="">🏠 首頁</a><a href="prices.html" class="on">📈 股價週期圖</a><a href="viewer.html" class="">📊 互動圖表</a><a href="backtest.html" class="">🔬 SMA回測</a><a href="strategy.html" class="">🧭 投資策略</a><a href="banini.html" class="">🙏 巴逆逆指標</a><a href="manual.html" class="">📖 操作手冊</a><a href="report.html" class="">📑 完整報告</a></nav><p class="chart-note" style="max-width:1100px;margin:12px auto;padding:0 16px;opacity:.85">圖表說明：日/週/月/季/年線為收盤價連線，下方柱狀為成交量（張，紅漲綠跌；週/月/季/年為期間加總），分割／還原口徑依資料來源而異，解讀長期趨勢時須留意；切換週期可比較短中長期方向，滑鼠或手指移到圖上可看日期、收盤與成交量。</p><div class="wrap">
 <p class="sub"><a href="index.html">← 回行動看板</a> ｜ <a href="viewer.html">📊 互動圖表</a> ｜ <a href="report.html">📄 完整報告</a></p>
 <h1>📈 股價週期圖表</h1>
 <p class="sub" id="dateline">載入最新股價中…</p>
 <div class="card">
   <div class="row">
     <select id="stock"></select>
+    <button class="chip sel" data-p="d">每日</button>
     <button class="chip" data-p="w">每週</button>
-    <button class="chip sel" data-p="m">每月</button>
+    <button class="chip" data-p="m">每月</button>
     <button class="chip" data-p="q">每季</button>
     <button class="chip" data-p="y">每年</button>
   </div>
   <div style="margin-top:12px"><span class="px" id="price">—</span> <span id="chg"></span></div>
   <div class="meta" id="meta"></div>
-  <div id="chart" style="margin-top:10px"></div>
+  <div id="chart" style="margin-top:10px"><div id="tip"></div></div>
   <div class="meta" id="range"></div>
 </div>
 <div class="card"><h3 style="margin:4px 0 8px;color:var(--goldlt)">全部股票最新收盤</h3>
-<div style="overflow-x:auto"><table id="tbl"><thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌%</th><th>日期</th></tr></thead><tbody></tbody></table></div></div>
-<p class="sub">資料來源 FinMind TaiwanStockPrice，每個週期取該期最後一個交易日收盤；非交易時段顯示前一交易日收盤。歷史價格未還原權息，分割／配股會造成跳空，僅供研究、非投資建議。</p>
+<div style="overflow-x:auto"><table id="tbl"><thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌%</th><th>成交量(張)</th><th>日期</th></tr></thead><tbody></tbody></table></div></div>
+<p class="sub">資料來源見上方標示，每個週期取該期最後一個交易日收盤、成交量為期間加總（張）；每日顯示近180個交易日。非交易時段顯示前一交易日收盤。歷史價格還原口徑依資料來源而異，僅供研究、非投資建議。</p>
 </div>
 <script>
-let DATA=null,period='m',code=new URLSearchParams(location.search).get('code')||'5904';
+let DATA=null,period='d',code=new URLSearchParams(location.search).get('code')||'5904';
 const $=s=>document.querySelector(s);
 const fmt=v=>Number(v).toLocaleString('en',{maximumFractionDigits:2});
+const fmtVol=v=>Number(v||0).toLocaleString('en');
+const LABEL={d:'每日',w:'每週',m:'每月',q:'每季',y:'每年'};
 function draw(){
   const s=DATA.stocks[code];if(!s)return;
   $('#price').textContent=fmt(s.price);
   const c=s.chgPct>0?'up':s.chgPct<0?'down':'';
   $('#chg').innerHTML=`<span class="${c}">${s.chgPct>0?'▲':s.chgPct<0?'▼':'—'} ${Math.abs(s.chgPct).toFixed(2)}%</span>`;
-  $('#meta').textContent=`${s.name} ${code}｜收盤日 ${s.date}｜前收 ${fmt(s.prev)}`;
-  const rows=s[period]||[];
-  const vals=rows.map(r=>r[1]),min=Math.min(...vals),max=Math.max(...vals),rng=(max-min)||1;
-  const W=920,H=320,P=46;
-  const X=i=>P+i/(rows.length-1)*(W-P*1.4),Y=v=>H-34-(v-min)/rng*(H-70);
+  $('#meta').textContent=`${s.name} ${code}｜收盤日 ${s.date}｜前收 ${fmt(s.prev)}｜成交量 ${fmtVol(s.volume)} 張`;
+  let rows=s[period]||[];
+  if(rows.length<2&&period==='d')rows=s.w||[]; // 舊資料無每日序列時退回每週
+  if(rows.length<2){$('#chart').innerHTML='<p class="meta">此週期資料不足。</p>';$('#range').textContent='';return;}
+  const vals=rows.map(r=>r[1]),vols=rows.map(r=>r[2]||0);
+  const min=Math.min(...vals),max=Math.max(...vals),rng=(max-min)||1;
+  const vmax=Math.max(...vols)||1;
+  const W=920,H=430,P=46,PH=300,VY=330,VH=64;
+  const X=i=>P+i/(rows.length-1)*(W-P*1.4),Y=v=>PH-30-(v-min)/rng*(PH-66);
   const pts=rows.map((r,i)=>`${X(i).toFixed(1)},${Y(r[1]).toFixed(1)}`).join(' ');
   const col=vals[vals.length-1]>=vals[0]?'var(--up)':'var(--down)';
   const ticks=[0,Math.floor(rows.length/2),rows.length-1];
-  $('#chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}">
-    <polygon points="${P},${H-34} ${pts} ${X(rows.length-1)},${H-34}" fill="${col}" opacity="0.13"/>
+  const bw=Math.max(1,(W-P*1.4)/rows.length*0.75);
+  const bars=rows.map((r,i)=>{
+    const h=Math.max(1,(r[2]||0)/vmax*VH);
+    const bc=i===0?'#8A97AC':(r[1]>=rows[i-1][1]?'var(--up)':'var(--down)');
+    return `<rect x="${(X(i)-bw/2).toFixed(1)}" y="${(VY+VH-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${bc}" opacity="0.75"><title>${r[0]} 收盤 ${fmt(r[1])} 量 ${fmtVol(r[2])} 張</title></rect>`;
+  }).join('');
+  const hits=rows.map((r,i)=>`<rect class="hit" data-i="${i}" x="${(X(i)-(W-P*1.4)/rows.length/2).toFixed(1)}" y="0" width="${((W-P*1.4)/rows.length).toFixed(1)}" height="${VY+VH}" fill="transparent"/>`).join('');
+  $('#chart').innerHTML=`<div id="tip"></div><svg viewBox="0 0 ${W} ${H}">
+    <polygon points="${P},${PH-30} ${pts} ${X(rows.length-1)},${PH-30}" fill="${col}" opacity="0.13"/>
     <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.2"/>
     <circle cx="${X(rows.length-1)}" cy="${Y(vals[vals.length-1])}" r="4" fill="${col}"/>
     <text x="${P}" y="20" fill="#8A97AC" font-size="13">最高 ${fmt(max)}</text>
-    <text x="${P}" y="${H-40}" fill="#8A97AC" font-size="13">最低 ${fmt(min)}</text>
-    ${ticks.map(i=>`<text x="${X(i)}" y="${H-10}" fill="#8A97AC" font-size="12" text-anchor="middle">${rows[i][0]}</text>`).join('')}
+    <text x="${P}" y="${PH-36}" fill="#8A97AC" font-size="13">最低 ${fmt(min)}</text>
+    <text x="${P}" y="${VY-6}" fill="#8A97AC" font-size="12">成交量(張) 最高 ${fmtVol(vmax)}</text>
+    ${bars}
+    <line x1="${P}" y1="${VY+VH}" x2="${W-P*0.4}" y2="${VY+VH}" stroke="#26384f"/>
+    ${ticks.map(i=>`<text x="${X(i)}" y="${H-8}" fill="#8A97AC" font-size="12" text-anchor="middle">${rows[i][0]}</text>`).join('')}
+    ${hits}
   </svg>`;
+  const tip=$('#tip'),chart=$('#chart');
+  chart.querySelectorAll('.hit').forEach(el=>{
+    const show=e=>{
+      const r=rows[+el.dataset.i];
+      tip.innerHTML=`${r[0]}<br>收盤 ${fmt(r[1])}<br>成交量 ${fmtVol(r[2])} 張`;
+      tip.style.display='block';
+      const rect=chart.getBoundingClientRect();
+      const x=(e.touches?e.touches[0].clientX:e.clientX)-rect.left;
+      const y=(e.touches?e.touches[0].clientY:e.clientY)-rect.top;
+      tip.style.left=Math.min(x+12,rect.width-130)+'px';
+      tip.style.top=Math.max(0,y-64)+'px';
+    };
+    el.addEventListener('mousemove',show);
+    el.addEventListener('touchstart',show,{passive:true});
+    el.addEventListener('mouseleave',()=>tip.style.display='none');
+  });
   const chg=(vals[vals.length-1]/vals[0]-1)*100;
-  $('#range').textContent=`${{w:'每週',m:'每月',q:'每季',y:'每年'}[period]}共 ${rows.length} 期（${rows[0][0]} ～ ${rows[rows.length-1][0]}），期間 ${chg>=0?'+':''}${chg.toFixed(1)}%`;
+  const avgVol=Math.round(vols.reduce((a,b)=>a+b,0)/vols.length);
+  $('#range').textContent=`${LABEL[period]}共 ${rows.length} 期（${rows[0][0]} ～ ${rows[rows.length-1][0]}），期間 ${chg>=0?'+':''}${chg.toFixed(1)}%，平均成交量 ${fmtVol(avgVol)} 張`;
 }
 fetch('research/_gen/prices.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
   DATA=j;
-  $('#dateline').textContent=`最新收盤日 ${j.date}｜共 ${j.count} 檔（行動看板＋互動圖表全部股票）｜來源 ${j.source}`;
+  $('#dateline').textContent=`最新收盤日 ${j.date}｜共 ${j.count} 檔（行動看板＋互動圖表全部股票）｜來源 ${j.source}｜成交量單位：張`;
   const sel=$('#stock');
   Object.entries(j.stocks).forEach(([c,s])=>{
     const o=document.createElement('option');o.value=c;o.textContent=`${c} ${s.name}（${fmt(s.price)}）`;sel.appendChild(o);});
@@ -81,7 +118,7 @@ fetch('research/_gen/prices.json',{cache:'no-store'}).then(r=>r.json()).then(j=>
   const tb=$('#tbl tbody');
   Object.entries(j.stocks).forEach(([c,s])=>{
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td><a href="?code=${c}">${c}</a></td><td style="text-align:left">${s.name}</td><td>${fmt(s.price)}</td><td class="${s.chgPct>0?'up':s.chgPct<0?'down':''}">${s.chgPct>=0?'+':''}${s.chgPct.toFixed(2)}%</td><td>${s.date}</td>`;
+    tr.innerHTML=`<td><a href="?code=${c}">${c}</a></td><td style="text-align:left">${s.name}</td><td>${fmt(s.price)}</td><td class="${s.chgPct>0?'up':s.chgPct<0?'down':''}">${s.chgPct>=0?'+':''}${s.chgPct.toFixed(2)}%</td><td>${fmtVol(s.volume)}</td><td>${s.date}</td>`;
     tb.appendChild(tr);});
   draw();
 }).catch(()=>{$('#dateline').textContent='股價資料載入失敗，請稍後再試。';});
