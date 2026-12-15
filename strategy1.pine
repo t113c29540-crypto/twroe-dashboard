@@ -1,0 +1,23 @@
+//@version=5
+strategy("策略1：高ROE品質+中長多趨勢", overlay=true, initial_capital=1000000, default_qty_type=strategy.percent_of_equity, default_qty_value=50)
+// 基本面條件（需在選股時確認，Pine僅能近似）：連續三年ROE>20%、近四季三季EPS年增>10%、負債比<30%
+// 趨勢條件：中長多 = 8/25 SMA黃金交叉（與66檔回測一致參數）
+fast = ta.sma(close, 8)
+slow = ta.sma(close, 25)
+plot(fast, "SMA8", color.orange)
+plot(slow, "SMA25", color.blue)
+longCond = ta.crossover(fast, slow)
+exitCond = ta.crossunder(fast, slow)
+var float entryPrice = na
+if longCond and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)
+    entryPrice := close
+if strategy.position_size > 0 and not na(entryPrice) and close <= entryPrice * 0.92
+    strategy.close("Long", comment="停損8%")
+    entryPrice := na
+if exitCond and strategy.position_size > 0
+    strategy.close("Long", comment="死亡交叉")
+    entryPrice := na
+bgcolor(strategy.position_size > 0 ? color.new(color.green, 90) : na)
+alertcondition(longCond, title="策略1買進", message="策略1：8/25黃金交叉買進訊號")
+alertcondition(exitCond, title="策略1賣出", message="策略1：8/25死亡交叉賣出訊號")

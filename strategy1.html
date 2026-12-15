@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>策略1：高ROE品質+中長多</title><style>body{font-family:system-ui;padding:20px;max-width:900px;margin:auto;line-height:1.7}pre{background:#111;color:#d6e4ff;padding:16px;overflow:auto;border-radius:12px}</style></head><body>
+<nav><a href="index.html">🏠 首頁</a> | <a href="backtest.html">🔬 SMA回測</a> | <a href="strategy.html">🧭 投資策略</a></nav>
+<h1>策略1：高ROE品質＋中長多趨勢</h1><p>來源：證券App策略選股條件，部署為看板頁面與TradingView Pine腳本。</p>
+<h2>選股條件（基本面，先篩）</h2><ul><li>連續三年 ROE &gt; 20%</li><li>近四季有三季 EPS 年增 &gt; 10%</li><li>近四季有三季負債比 &lt; 30%</li></ul>
+<h2>進場條件（趨勢，後買）</h2><ul><li>智能「中長多」近似：SMA8上穿SMA25黃金交叉買進（半倉）</li><li>出場：死亡交叉，或進場價跌破8%停損</li><li>依據：66檔回測統一8/25半倉+8%停損，54/66為正、中位數約+100.8%（歷史不保證未來）</li></ul>
+<h2>避開</h2><ul><li>熱門頁急漲/漲停追高</li><li>不懂的題材概念股</li></ul>
+<h2>TradingView Pine腳本</h2><p>複製到Pine編輯器（Basic僅存1支，先備份寶雅v7）。基本面三條件Pine無法完整取得，先選股篩選再套趨勢腳本。</p>
+<pre>//@version=5
+strategy("策略1：高ROE品質+中長多趨勢", overlay=true, initial_capital=1000000, default_qty_type=strategy.percent_of_equity, default_qty_value=50)
+// 基本面條件（需在選股時確認，Pine僅能近似）：連續三年ROE>20%、近四季三季EPS年增>10%、負債比<30%
+// 趨勢條件：中長多 = 8/25 SMA黃金交叉（與66檔回測一致參數）
+fast = ta.sma(close, 8)
+slow = ta.sma(close, 25)
+plot(fast, "SMA8", color.orange)
+plot(slow, "SMA25", color.blue)
+longCond = ta.crossover(fast, slow)
+exitCond = ta.crossunder(fast, slow)
+var float entryPrice = na
+if longCond and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)
+    entryPrice := close
+if strategy.position_size > 0 and not na(entryPrice) and close <= entryPrice * 0.92
+    strategy.close("Long", comment="停損8%")
+    entryPrice := na
+if exitCond and strategy.position_size > 0
+    strategy.close("Long", comment="死亡交叉")
+    entryPrice := na
+bgcolor(strategy.position_size > 0 ? color.new(color.green, 90) : na)
+alertcondition(longCond, title="策略1買進", message="策略1：8/25黃金交叉買進訊號")
+alertcondition(exitCond, title="策略1賣出", message="策略1：8/25死亡交叉賣出訊號")
+</pre><p>免責：策略整理與歷史回測說明，不構成投資建議。</p></body></html>
