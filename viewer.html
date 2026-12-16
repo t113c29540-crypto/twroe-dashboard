@@ -204,7 +204,51 @@ details.v3-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:
 @media(max-width:720px){body{padding-bottom:66px}.v3-bottom{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1000;background:rgba(10,15,30,.92);backdrop-filter:blur(14px);border-top:1px solid var(--v3-line);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
 .v3-bottom a{flex:1;text-align:center;color:var(--v3-mut);text-decoration:none;font-size:12px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px}
 .v3-bottom a.on{color:#fff;background:linear-gradient(135deg,#3b6fe0,#7a5cff);font-weight:700}.v3-bottom a b{font-size:19px;line-height:1.15}}
-</style></head>
+</style>
+<style id="ds-v4">
+/* ds-v4: WCAG AA contrast + no horizontal overflow (desktop & 375px) */
+:root{--mut:#b9c9de!important;--ds-mut:#b9c9de!important;--v3-mut:#b9c9de!important;--tx:#f0f4fa!important;--ds-tx:#f0f4fa!important;--v3-tx:#f0f4fa!important;--v3-up:#ff7b7b!important;--v3-dn:#3fe0a0!important}
+*,*::before,*::after{box-sizing:border-box!important}
+html,body{max-width:100%!important;overflow-x:clip!important}
+body{color:#f0f4fa!important}
+.wrap,main,.container{width:100%!important;margin-left:auto!important;margin-right:auto!important}
+p,li,td,th,div,span,label,summary{overflow-wrap:break-word}
+pre{overflow-x:auto!important;max-width:100%!important}
+code{overflow-wrap:anywhere}
+img,svg,canvas,video,iframe{max-width:100%!important}
+a{color:#93c5fd}
+small,.note,.muted,.sub,.v3-meta,.v3-note,.v3-kpi span,.null{color:#b9c9de!important}
+.card,.panel,.box,.v3-kpi,.v3-hero{color:#f0f4fa!important;max-width:100%}
+.unav{max-width:100%!important;width:100%}
+.unav-links{min-width:0!important;flex:1 1 auto!important;overflow-x:auto!important;scrollbar-width:thin}
+.unav-links a{color:#dbe7f5!important;flex:none!important}
+.unav-links a:hover{color:#fff!important}
+.unav-links a.on{color:#fff!important}
+.unav-voice{flex:none!important}
+.unav-voice button{color:#f5f8fd!important;background:#1a2a44!important;border:1.5px solid #54709c!important;white-space:nowrap!important}
+.v3-bottom a{color:#dbe7f5!important}
+.v3-bottom a.on{color:#fff!important}
+table{max-width:none}
+th,thead th{background:#1d2f4d!important;color:#fff!important;border-bottom:2px solid #54709c!important;white-space:normal}
+td{color:#eef3fa;white-space:normal}
+.tblwrap,.v3-wrap,.tbl-scroll{overflow-x:auto!important;overflow-y:visible;max-width:100%!important;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tblwrap table,.v3-wrap table,.tbl-scroll table{width:100%}
+.tblwrap th,.tblwrap td,.v3-wrap th,.v3-wrap td,.tbl-scroll th,.tbl-scroll td{white-space:nowrap}
+input,select,textarea{background:#0d1830!important;color:#f5f8fd!important;border:1.5px solid #54709c!important;max-width:100%!important}
+input::placeholder,textarea::placeholder{color:#b9c9de!important;opacity:1!important}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #8ec5ff!important;outline-offset:2px}
+button,.btn,.chip{color:#f5f8fd}
+.v3-tile{color:#fff!important;box-shadow:inset 0 0 0 999px rgba(0,0,0,.30);text-shadow:0 1px 3px rgba(0,0,0,.75);min-width:0}
+.v3-tile b,.v3-tile i{overflow-wrap:anywhere}
+.v3-tile i{opacity:1!important;font-weight:600}
+.v3-bar{color:#eef3fa;grid-template-columns:minmax(64px,86px) minmax(0,1fr) 56px!important}
+.v3-up{color:#ff7b7b!important}.v3-dn{color:#3fe0a0!important}
+.cards,.dyn-grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))!important}
+.v3-kpis{grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr))!important}
+.v3-heat{grid-template-columns:repeat(auto-fill,minmax(min(74px,100%),1fr))!important}
+@media(max-width:720px){.wrap,main{padding-left:12px!important;padding-right:12px!important}.unav{padding-left:6px!important;padding-right:6px!important;gap:4px!important}.unav-voice button{padding:8px 9px!important}h1{overflow-wrap:anywhere}}
+</style>
+</head>
 <body><nav class="unav" aria-label="站內分頁"><div class="unav-links"><a href="index.html">🏠 首頁</a><a href="top50.html">🏆 高ROE前50</a><a href="prices.html">📈 股價週期圖</a><a href="viewer.html" class="on">📊 互動圖表</a><a href="backtest.html">🔬 SMA回測</a><a href="strategy.html">🧭 投資策略</a><a href="strategy1.html">🎯 策略1</a><a href="buffett.html">🎩 巴菲特選股</a><a href="banini.html">🙏 巴逆逆指標</a><a href="manual.html">📖 操作手冊</a><a href="report.html">📑 完整報告</a></div><div class="unav-voice"><button id="voice-search" aria-label="語音輸入查詢">🎤<span class="vt"> 語音查詢</span></button><button id="voice-speak" aria-label="語音說明">🔊<span class="vt"> 語音說明</span></button></div></nav><p class="chart-note" style="max-width:1100px;margin:12px auto;padding:0 16px;opacity:.85">圖表說明：ROE與價格對照用於找便宜價，價格由prices.json動態更新；ROE為近四季數據，留意財報發布時滯。</p>
 <div id="app"></div>
 <script>
