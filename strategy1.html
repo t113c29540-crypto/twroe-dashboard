@@ -107,7 +107,7 @@ button,.btn,.chip{color:#f5f8fd}
 @media(max-width:720px){.wrap,main{padding-left:12px!important;padding-right:12px!important}.unav{padding-left:6px!important;padding-right:6px!important;gap:4px!important}.unav-voice button{padding:8px 9px!important}h1{overflow-wrap:anywhere}}
 </style>
 </head><body>
-<nav class="unav" aria-label="站內分頁"><div class="unav-links"><a href="index.html">🏠 首頁</a><a href="top50.html">🏆 高ROE前50</a><a href="prices.html">📈 股價週期圖</a><a href="viewer.html">📊 互動圖表</a><a href="backtest.html">🔬 SMA回測</a><a href="strategy.html">🧭 投資策略</a><a href="strategy1.html" class="on">🎯 策略1</a><a href="buffett.html">🎩 巴菲特選股</a><a href="banini.html">🙏 巴逆逆指標</a><a href="manual.html">📖 操作手冊</a><a href="report.html">📑 完整報告</a></div><div class="unav-voice"><button id="voice-search" aria-label="語音輸入查詢">🎤<span class="vt"> 語音查詢</span></button><button id="voice-speak" aria-label="語音說明">🔊<span class="vt"> 語音說明</span></button></div></nav>
+<nav class="unav" aria-label="站內分頁"><div class="unav-links"><a href="index.html">🏠 首頁</a><a href="prices.html">📊 圖表工作台</a><a href="backtest.html">🔬 SMA回測</a><a href="strategy.html">🧭 投資策略</a><a href="strategy1.html" class="on">🎯 策略1</a><a href="buffett.html">🎩 巴菲特選股</a><a href="banini.html">🙏 巴逆逆指標</a><a href="manual.html">📖 操作手冊</a><a href="report.html">📑 完整報告</a></div><div class="unav-voice"><button id="voice-search" aria-label="語音輸入查詢">🎤<span class="vt"> 語音查詢</span></button><button id="voice-speak" aria-label="語音說明">🔊<span class="vt"> 語音說明</span></button></div></nav>
 <h1>策略1綜合分析（66檔交叉比對）</h1>
 <p id="meta">載入中…</p>
 <p><b>三條件各1分</b>：①ROE&gt;20% ②近四季有三季EPS年增&gt;10%（與去年同季比）③近四季有三季負債比&lt;30%（總負債/總資產）。排序先比分數，再比便宜程度（現價/便宜價，越低越便宜）。綠底=三條件全通過。點欄位標題可排序。</p>
@@ -120,7 +120,11 @@ let rows=[];
 const fmt=(a,f)=>a&&a.length?a.map(f).join(" / "):'<span class="null">資料不足</span>';
 const passTxt=p=>[p.roe===null?"ROE?":p.roe?"ROE✓":"ROE✗",p.eps===null?"EPS?":p.eps?"EPS✓":"EPS✗",p.debt===null?"負債?":p.debt?"負債✓":"負債✗"].join(" ");
 function render(list){document.querySelector("#t tbody").innerHTML=list.map(x=>`<tr class="${x.score===3?"pass3":""}"><td>${x.code}</td><td>${x.name}</td><td>${x.score}/3</td><td>${x.price}</td><td>${x.cheap??"—"}</td><td>${x.priceCheap??"—"}</td><td>${x.roe??"—"}</td><td>${fmt(x.epsYoY,e=>e.yoy===null?"—":e.yoy)}</td><td>${fmt(x.debtRatio,e=>e.ratio)}</td><td>${passTxt(x.pass)}</td></tr>`).join("");}
-fetch("strategy1.json").then(r=>r.json()).then(d=>{rows=d.stocks;document.getElementById("meta").textContent=`股價資料日期 ${d.date}｜產生 ${d.generated}｜來源 ${d.source}｜${d.note||""}`;render(rows);}).catch(()=>document.getElementById("meta").textContent="資料載入失敗，請稍後重新整理。");
+Promise.all([fetch("strategy1.json").then(r=>r.json()),fetch("research/_gen/prices.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>null),fetch("research/_gen/valuations.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>null)]).then(([d,pj,vj])=>{rows=d.stocks;
+ if(pj&&pj.stocks)rows.forEach(x=>{const s=pj.stocks[x.code];if(s){x.price=s.price;x.chgPct=s.chgPct;x.name=s.name;}});
+ if(vj&&vj.v)rows.forEach(x=>{const v=vj.v[x.code];if(v){x.roe=v.roe;x.cheap=v.cheap;x.fair=v.fair;x.per=v.per;}else{x.roe=null;x.cheap=null;x.fair=null;}});
+ rows.forEach(x=>{x.priceCheap=(x.price!=null&&x.cheap)?+(x.price/x.cheap).toFixed(2):null;});
+ document.getElementById("meta").textContent=`現價 ${pj?pj.date:d.date}（${pj?(pj.source||"prices.json"):"strategy1.json"}）｜ROE/估值 ${vj?vj.date:"—"}（valuations.json，50檔；16檔資料不足）｜EPS年增/負債比 ${d.date}（strategy1.json）｜${d.note||""}`;render(rows);}).catch(()=>document.getElementById("meta").textContent="資料載入失敗，請稍後重新整理。");
 document.getElementById("q").addEventListener("input",e=>{const q=e.target.value.trim();render(rows.filter(x=>x.code.includes(q)||x.name.includes(q)));});
 document.querySelectorAll("th[data-k]").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;rows.sort((a,b)=>(a[k]>b[k]?1:-1));render(rows);}));
 </script><script id="voice-v2">
@@ -128,7 +132,7 @@ document.querySelectorAll("th[data-k]").forEach(th=>th.addEventListener("click",
 document.querySelectorAll('table').forEach(function(t){if(!t.parentElement.classList.contains('tbl-scroll')&&!t.closest('.tblwrap')){var d=document.createElement('div');d.className='tbl-scroll';t.parentNode.insertBefore(d,t);d.appendChild(t);}});
 var toast=document.createElement('div');toast.className='voice-toast';document.body.appendChild(toast);
 function show(m,ms){toast.textContent=m;toast.style.display='block';clearTimeout(show._t);show._t=setTimeout(function(){toast.style.display='none'},ms||3500);}
-var PAGES={'首頁':'index.html','前五十':'top50.html','前50':'top50.html','排名':'top50.html','股價':'prices.html','週期':'prices.html','互動':'viewer.html','圖表':'viewer.html','回測':'backtest.html','投資策略':'strategy.html','策略一':'strategy1.html','策略1':'strategy1.html','巴菲特':'buffett.html','巴逆逆':'banini.html','手冊':'manual.html','報告':'report.html'};
+var PAGES={'首頁':'index.html','前五十':'prices.html','前50':'prices.html','排名':'prices.html','股價':'prices.html','週期':'prices.html','互動':'prices.html#interactive','圖表':'prices.html','工作台':'prices.html','回測':'backtest.html','投資策略':'strategy.html','策略一':'strategy1.html','策略1':'strategy1.html','巴菲特':'buffett.html','巴逆逆':'banini.html','手冊':'manual.html','報告':'report.html'};
 var mic=document.getElementById('voice-search'),spk=document.getElementById('voice-speak');
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(mic){if(!SR){mic.title='此瀏覽器不支援語音輸入，請用 Chrome 或 Edge';}
@@ -165,7 +169,7 @@ if(spk){spk.addEventListener('click',function(){
  document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('v3-wrap')){var w=document.createElement('div');w.className='v3-wrap';t.parentNode.insertBefore(w,t);w.appendChild(t);}});
  // mobile bottom nav (5 core views), keep full nav scrollable on top
  var page=(location.pathname.split('/').pop()||'index.html');
- var items=[['index.html','🏠','首頁'],['top50.html','🏆','前50'],['prices.html','📈','股價圖'],['strategy.html','🧭','策略'],['buffett.html','🎩','巴菲特']];
+ var items=[['index.html','🏠','首頁'],['prices.html','📊','圖表'],['backtest.html','🔬','回測'],['strategy.html','🧭','策略'],['buffett.html','🎩','巴菲特']];
  var nav=document.createElement('nav');nav.className='v3-bottom';nav.setAttribute('aria-label','核心分頁');
  nav.innerHTML=items.map(function(x){return '<a href="'+x[0]+'"'+(page===x[0]?' class="on"':'')+'><b>'+x[1]+'</b>'+x[2]+'</a>';}).join('');
  document.body.appendChild(nav);

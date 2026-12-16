@@ -134,8 +134,8 @@ button,.btn,.chip{color:#f5f8fd}
 .v3-heat{grid-template-columns:repeat(auto-fill,minmax(min(74px,100%),1fr))!important}
 @media(max-width:720px){.wrap,main{padding-left:12px!important;padding-right:12px!important}.unav{padding-left:6px!important;padding-right:6px!important;gap:4px!important}.unav-voice button{padding:8px 9px!important}h1{overflow-wrap:anywhere}}
 </style>
-</head><body><nav class="unav" aria-label="站內分頁"><div class="unav-links"><a href="index.html">🏠 首頁</a><a href="top50.html">🏆 高ROE前50</a><a href="prices.html">📈 股價週期圖</a><a href="viewer.html">📊 互動圖表</a><a href="backtest.html">🔬 SMA回測</a><a href="strategy.html">🧭 投資策略</a><a href="strategy1.html">🎯 策略1</a><a href="buffett.html">🎩 巴菲特選股</a><a href="banini.html">🙏 巴逆逆指標</a><a href="manual.html">📖 操作手冊</a><a href="report.html" class="on">📑 完整報告</a></div><div class="unav-voice"><button id="voice-search" aria-label="語音輸入查詢">🎤<span class="vt"> 語音查詢</span></button><button id="voice-speak" aria-label="語音說明">🔊<span class="vt"> 語音說明</span></button></div></nav><div class="wrap">
-<p class="sub"><a href="index.html">← 回行動看板</a> ｜ <a href="research/">📑 研究報導</a> ｜ <a href="prices.html">📈 股價週期圖（週/月/季/年）</a> ｜ <a href="manual.html">📖 操作手冊</a></p>
+</head><body><nav class="unav" aria-label="站內分頁"><div class="unav-links"><a href="index.html">🏠 首頁</a><a href="prices.html">📊 圖表工作台</a><a href="backtest.html">🔬 SMA回測</a><a href="strategy.html">🧭 投資策略</a><a href="strategy1.html">🎯 策略1</a><a href="buffett.html">🎩 巴菲特選股</a><a href="banini.html">🙏 巴逆逆指標</a><a href="manual.html">📖 操作手冊</a><a href="report.html" class="on">📑 完整報告</a></div><div class="unav-voice"><button id="voice-search" aria-label="語音輸入查詢">🎤<span class="vt"> 語音查詢</span></button><button id="voice-speak" aria-label="語音說明">🔊<span class="vt"> 語音說明</span></button></div></nav><div class="wrap">
+<p class="sub"><a href="index.html">← 回行動看板</a> ｜ <a href="research/">📑 研究報導</a> ｜ <a href="prices.html">📊 圖表工作台（週/月/季/年）</a> ｜ <a href="manual.html">📖 操作手冊</a></p>
 <h1>📄 完整系統報告：全球股市高 ROE 長青股研究系統</h1>
 <p class="sub">系統架構、研究方法與公式、圖表比較與設計依據、限制與風險。<b>本報告為數據彙整與教育用途，非投資建議。</b></p>
 
@@ -241,7 +241,7 @@ button,.btn,.chip{color:#f5f8fd}
 <h2>最新股價（全部股票）</h2>
 <div class="card"><p class="sub" id="pxdate">載入最新收盤中…</p>
 <div style="overflow-x:auto"><table id="pxtbl"><thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌%</th></tr></thead><tbody></tbody></table></div>
-<p class="sub">每週／每月／每季／每年走勢圖請見 <a href="prices.html">📈 股價週期圖</a>。</p></div>
+<p class="sub">每週／每月／每季／每年走勢圖請見 <a href="prices.html">📊 圖表工作台</a>。</p></div>
 <script>
 fetch('research/_gen/prices.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
   document.getElementById('pxdate').textContent='收盤日 '+j.date+'｜共 '+j.count+' 檔｜來源 '+j.source+'（非交易時段顯示前一交易日收盤）';
@@ -258,7 +258,7 @@ fetch('research/_gen/prices.json',{cache:'no-store'}).then(r=>r.json()).then(j=>
 document.querySelectorAll('table').forEach(function(t){if(!t.parentElement.classList.contains('tbl-scroll')&&!t.closest('.tblwrap')){var d=document.createElement('div');d.className='tbl-scroll';t.parentNode.insertBefore(d,t);d.appendChild(t);}});
 var toast=document.createElement('div');toast.className='voice-toast';document.body.appendChild(toast);
 function show(m,ms){toast.textContent=m;toast.style.display='block';clearTimeout(show._t);show._t=setTimeout(function(){toast.style.display='none'},ms||3500);}
-var PAGES={'首頁':'index.html','前五十':'top50.html','前50':'top50.html','排名':'top50.html','股價':'prices.html','週期':'prices.html','互動':'viewer.html','圖表':'viewer.html','回測':'backtest.html','投資策略':'strategy.html','策略一':'strategy1.html','策略1':'strategy1.html','巴菲特':'buffett.html','巴逆逆':'banini.html','手冊':'manual.html','報告':'report.html'};
+var PAGES={'首頁':'index.html','前五十':'prices.html','前50':'prices.html','排名':'prices.html','股價':'prices.html','週期':'prices.html','互動':'prices.html#interactive','圖表':'prices.html','工作台':'prices.html','回測':'backtest.html','投資策略':'strategy.html','策略一':'strategy1.html','策略1':'strategy1.html','巴菲特':'buffett.html','巴逆逆':'banini.html','手冊':'manual.html','報告':'report.html'};
 var mic=document.getElementById('voice-search'),spk=document.getElementById('voice-speak');
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(mic){if(!SR){mic.title='此瀏覽器不支援語音輸入，請用 Chrome 或 Edge';}
@@ -295,7 +295,7 @@ if(spk){spk.addEventListener('click',function(){
  document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('v3-wrap')){var w=document.createElement('div');w.className='v3-wrap';t.parentNode.insertBefore(w,t);w.appendChild(t);}});
  // mobile bottom nav (5 core views), keep full nav scrollable on top
  var page=(location.pathname.split('/').pop()||'index.html');
- var items=[['index.html','🏠','首頁'],['top50.html','🏆','前50'],['prices.html','📈','股價圖'],['strategy.html','🧭','策略'],['buffett.html','🎩','巴菲特']];
+ var items=[['index.html','🏠','首頁'],['prices.html','📊','圖表'],['backtest.html','🔬','回測'],['strategy.html','🧭','策略'],['buffett.html','🎩','巴菲特']];
  var nav=document.createElement('nav');nav.className='v3-bottom';nav.setAttribute('aria-label','核心分頁');
  nav.innerHTML=items.map(function(x){return '<a href="'+x[0]+'"'+(page===x[0]?' class="on"':'')+'><b>'+x[1]+'</b>'+x[2]+'</a>';}).join('');
  document.body.appendChild(nav);
