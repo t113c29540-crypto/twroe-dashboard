@@ -35,6 +35,40 @@ section,h1,h2,h3,[id]{scroll-margin-top:78px}
 .unav-voice button.rec{background:#b91c1c;color:#fff}
 .voice-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:1100;background:#16233a;color:var(--ds-tx);border:1px solid var(--ds-line);border-radius:999px;padding:12px 20px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;max-width:92vw;text-align:center}
 @media(max-width:640px){h1{font-size:22px!important}h2{font-size:18px!important}.unav-voice button{padding:8px 10px}.unav-voice .vt{display:none}}
+</style><style id="ds-v3">
+:root{--v3-bg:#0b1020;--v3-card:rgba(255,255,255,.045);--v3-line:rgba(148,178,255,.16);--v3-tx:#e8eef9;--v3-mut:#9fb0c9;--v3-acc:#5b8cff;--v3-up:#ff5a5a;--v3-dn:#2fd08c}
+html{scroll-padding-top:64px}body{background:radial-gradient(1100px 520px at 85% -10%,rgba(91,140,255,.20),transparent 60%),radial-gradient(900px 480px at -10% 0,rgba(47,208,140,.10),transparent 55%),var(--v3-bg)!important;color:var(--v3-tx);font-size:15px;line-height:1.65;overflow-x:hidden}
+.unav{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(10,15,30,.82)!important;backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--v3-line)}
+.unav-links{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;flex:1;-webkit-overflow-scrolling:touch}
+.unav-links::-webkit-scrollbar{display:none}
+.unav a{color:var(--v3-mut)!important;text-decoration:none;padding:9px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;font-size:14.5px;flex:none;transition:.18s}
+.unav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.unav a.on{background:linear-gradient(135deg,#3b6fe0,#7a5cff)!important;color:#fff!important;font-weight:700;box-shadow:0 4px 16px rgba(91,140,255,.45)}
+.unav-voice{display:flex;gap:6px;flex:none}.unav-voice button{min-height:44px;min-width:44px;border-radius:999px;border:1px solid var(--v3-line);background:rgba(255,255,255,.06);color:var(--v3-tx);font-size:14.5px;padding:8px 14px;cursor:pointer}
+h1{font-size:26px!important;letter-spacing:.02em}h2{font-size:20px!important}h3{font-size:16.5px!important}
+table{font-size:14.5px}.v3-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px}
+.v3-wrap table{min-width:560px}
+button,.btn,.chip{min-height:44px}
+img,svg,canvas{max-width:100%}
+details.v3-fold{margin:14px auto;max-width:1100px;border:1px solid var(--v3-line);border-radius:16px;background:var(--v3-card);padding:6px 16px}
+details.v3-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15.5px}
+.v3-hero{max-width:1100px;margin:14px auto 4px;padding:18px;border:1px solid var(--v3-line);border-radius:20px;background:linear-gradient(160deg,rgba(91,140,255,.13),rgba(255,255,255,.03) 55%);box-shadow:0 18px 44px rgba(0,0,0,.38)}
+.v3-hero h2{margin:0 0 2px}.v3-meta{color:var(--v3-mut);font-size:13.5px;margin:0 0 12px}
+.v3-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-bottom:14px}
+.v3-kpi{border:1px solid var(--v3-line);border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.04)}
+.v3-kpi span{color:var(--v3-mut);font-size:13px}.v3-kpi b{display:block;font-size:24px;line-height:1.25}
+.v3-up{color:var(--v3-up)}.v3-dn{color:var(--v3-dn)}
+.v3-heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:5px}
+.v3-tile{border-radius:10px;padding:7px 8px;min-height:52px;text-decoration:none;color:#fff;display:block;transition:transform .15s}
+.v3-tile:hover{transform:translateY(-2px)}.v3-tile b{display:block;font-size:13.5px;line-height:1.3}.v3-tile i{font-style:normal;font-size:12.5px;opacity:.92}
+.v3-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:720px){.v3-cols{grid-template-columns:1fr}}
+.v3-bar{display:grid;grid-template-columns:86px 1fr 52px;gap:8px;align-items:center;font-size:13.5px;margin:5px 0}
+.v3-track{height:14px;border-radius:7px;background:rgba(255,255,255,.07);overflow:hidden}.v3-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#3b6fe0,#2fd08c)}
+.v3-note{color:var(--v3-mut);font-size:13px;margin-top:12px}
+.v3-bottom{display:none}
+@media(max-width:720px){body{padding-bottom:66px}.v3-bottom{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1000;background:rgba(10,15,30,.92);backdrop-filter:blur(14px);border-top:1px solid var(--v3-line);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+.v3-bottom a{flex:1;text-align:center;color:var(--v3-mut);text-decoration:none;font-size:12px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px}
+.v3-bottom a.on{color:#fff;background:linear-gradient(135deg,#3b6fe0,#7a5cff);font-weight:700}.v3-bottom a b{font-size:19px;line-height:1.15}}
 </style></head><body><nav class="unav" aria-label="站內分頁"><div class="unav-links"><a href="index.html">🏠 首頁</a><a href="top50.html">🏆 高ROE前50</a><a href="prices.html">📈 股價週期圖</a><a href="viewer.html">📊 互動圖表</a><a href="backtest.html">🔬 SMA回測</a><a href="strategy.html">🧭 投資策略</a><a href="strategy1.html">🎯 策略1</a><a href="buffett.html">🎩 巴菲特選股</a><a href="banini.html" class="on">🙏 巴逆逆指標</a><a href="manual.html">📖 操作手冊</a><a href="report.html">📑 完整報告</a></div><div class="unav-voice"><button id="voice-search" aria-label="語音輸入查詢">🎤<span class="vt"> 語音查詢</span></button><button id="voice-speak" aria-label="語音說明">🔊<span class="vt"> 語音說明</span></button></div></nav><p class="chart-note" style="max-width:1100px;margin:12px auto;padding:0 16px;opacity:.85">圖表說明：以加權指數週收盤36,814為結算門檻，樣本極小且有倖存者偏誤，僅供娛樂追蹤、非交易訊號。</p><header><h1>🙏「反指標女神」巴逆逆追蹤</h1>
 <p class="sub">吃土鋁繩-巴逆逆 · 57萬追蹤 · <a href="index.html">← 看板首頁</a> · <a href="strategy.html">投資策略</a> · <a href="backtest.html">SMA回測</a></p></header><main>
 <div class="warn"><b>先講清楚：這是迷因追蹤，不是交易訊號。</b>「準確率」只統計公開曬單事件與其後走勢，樣本極小、有倖存者偏誤（沒中的貼文不會上新聞）。不要跟單，也不要反著跟單。</div>
@@ -95,5 +129,45 @@ if(spk){spk.addEventListener('click',function(){
  if(vs.length)u.voice=vs[0];
  u.onend=function(){spk.innerHTML='🔊<span class="vt"> 語音說明</span>';};
  spk.innerHTML='⏹<span class="vt"> 停止朗讀</span>';speechSynthesis.speak(u);});}
+})();
+</script><script id="ds-v3-js">
+(function(){
+ // tables -> horizontal scroll wrappers (no page overflow)
+ document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('v3-wrap')){var w=document.createElement('div');w.className='v3-wrap';t.parentNode.insertBefore(w,t);w.appendChild(t);}});
+ // mobile bottom nav (5 core views), keep full nav scrollable on top
+ var page=(location.pathname.split('/').pop()||'index.html');
+ var items=[['index.html','🏠','首頁'],['top50.html','🏆','前50'],['prices.html','📈','股價圖'],['strategy.html','🧭','策略'],['buffett.html','🎩','巴菲特']];
+ var nav=document.createElement('nav');nav.className='v3-bottom';nav.setAttribute('aria-label','核心分頁');
+ nav.innerHTML=items.map(function(x){return '<a href="'+x[0]+'"'+(page===x[0]?' class="on"':'')+'><b>'+x[1]+'</b>'+x[2]+'</a>';}).join('');
+ document.body.appendChild(nav);
+ // homepage chart-first hero
+ var dyn=document.getElementById('dynOverview');
+ if(dyn){
+   var hero=document.createElement('section');hero.className='v3-hero';hero.id='v3Hero';
+   hero.innerHTML='<h2>📊 今日市場圖像｜66檔高ROE</h2><p class="v3-meta" id="v3Meta">每日動態資料載入中…</p>'
+    +'<div class="v3-kpis" id="v3Kpis"></div>'
+    +'<h3>漲跌熱力圖（點選看股價圖）</h3><div class="v3-heat" id="v3Heat"></div>'
+    +'<div class="v3-cols"><div><h3>漲幅前8</h3><div id="v3Top"></div></div><div><h3>跌幅前8</h3><div id="v3Bot"></div></div></div>'
+    +'<p class="v3-note">圖表說明：熱力圖顏色深淺＝當日漲跌幅（紅漲綠跌，台股慣例）；長條為漲跌幅大小。資料每日盤後自動更新，非投資建議。</p>';
+   dyn.parentNode.insertBefore(hero,dyn);
+   // fold the old duplicate overview (same numbers) instead of repeating it
+   var fold=document.createElement('details');fold.className='v3-fold';
+   var sum=document.createElement('summary');sum.textContent='📡 動態資料明細（漲跌家數與前5名表）';fold.appendChild(sum);
+   dyn.parentNode.insertBefore(fold,dyn);fold.appendChild(dyn);
+   fetch('research/_gen/prices.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+     var rows=Object.entries(d.stocks).map(function(e){var v=e[1];return{code:e[0],name:v.name,price:v.price,chgPct:v.chgPct,volume:v.volume};}).filter(function(r){return typeof r.chgPct==='number';});
+     var up=rows.filter(function(r){return r.chgPct>0;}).length,dn=rows.filter(function(r){return r.chgPct<0;}).length,flat=rows.length-up-dn;
+     var s=[].concat(rows).sort(function(a,b){return a.chgPct-b.chgPct;});var med=s[Math.floor(s.length/2)].chgPct;
+     document.getElementById('v3Meta').textContent='資料日期 '+d.date+'｜共 '+rows.length+' 檔｜來源 '+(d.source||'FinMind')+'｜每日盤後自動更新';
+     document.getElementById('v3Kpis').innerHTML=[['上漲',up,'v3-up'],['下跌',dn,'v3-dn'],['平盤',flat,''],['中位數漲跌',med.toFixed(2)+'% ',med>=0?'v3-up':'v3-dn']].map(function(x){return '<div class="v3-kpi"><span>'+x[0]+'</span><b class="'+x[2]+'">'+x[1]+'</b></div>';}).join('');
+     function bg(c){var a=Math.min(Math.abs(c)/6,1)*0.75+0.18;return c>=0?'rgba(214,48,49,'+a+')':'rgba(22,163,110,'+a+')';}
+     document.getElementById('v3Heat').innerHTML=[].concat(rows).sort(function(a,b){return b.chgPct-a.chgPct;}).map(function(r){
+       return '<a class="v3-tile" style="background:'+bg(r.chgPct)+'" href="prices.html?code='+r.code+'" title="'+r.code+' '+r.name+' 收盤 '+r.price+'"><b>'+r.name+'</b><i>'+r.code+' '+(r.chgPct>=0?'+':'')+r.chgPct.toFixed(2)+'%</i></a>';}).join('');
+     function bars(a){var mx=Math.max.apply(null,a.map(function(r){return Math.abs(r.chgPct);}));return a.map(function(r){
+       return '<div class="v3-bar"><span>'+r.name+' '+r.code+'</span><div class="v3-track"><div class="v3-fill" style="width:'+(Math.abs(r.chgPct)/mx*100)+'%;'+(r.chgPct<0?'background:linear-gradient(90deg,#16a36e,#2fd08c)':'background:linear-gradient(90deg,#e05252,#ff8a5a)')+'"></div></div><span class="'+(r.chgPct>=0?'v3-up':'v3-dn')+'">'+r.chgPct.toFixed(2)+'%</span></div>';}).join('');}
+     document.getElementById('v3Top').innerHTML=bars([].concat(rows).sort(function(a,b){return b.chgPct-a.chgPct;}).slice(0,8));
+     document.getElementById('v3Bot').innerHTML=bars(s.slice(0,8));
+   }).catch(function(){document.getElementById('v3Meta').textContent='⚠️ 每日動態資料載入失敗，請稍後重新整理；下方明細與其他分頁不受影響。';});
+ }
 })();
 </script></body></html>
