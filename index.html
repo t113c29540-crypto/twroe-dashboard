@@ -244,63 +244,9 @@ button,.btn,.chip{color:#f5f8fd}
 @media(max-width:720px){.wrap,main{padding-left:12px!important;padding-right:12px!important}.unav{padding-left:6px!important;padding-right:6px!important;gap:4px!important}.unav-voice button{padding:8px 9px!important}h1{overflow-wrap:anywhere}}
 </style>
 </head>
-<body><nav class="unav" aria-label="站內分頁"><div class="unav-links"><a href="index.html" class="on">🏠 首頁</a><a href="prices.html">📊 圖表工作台</a><a href="backtest.html">🔬 SMA回測</a><a href="strategy.html">🧭 投資策略</a><a href="strategy1.html">🎯 策略1</a><a href="buffett.html">🎩 巴菲特選股</a><a href="banini.html">🙏 巴逆逆指標</a><a href="manual.html">📖 操作手冊</a><a href="report.html">📑 完整報告</a></div><div class="unav-voice"><button id="voice-search" aria-label="語音輸入查詢">🎤<span class="vt"> 語音查詢</span></button><button id="voice-speak" aria-label="語音說明">🔊<span class="vt"> 語音說明</span></button></div></nav><section class="dyn-card" id="dynOverview"><h2>📡 動態資料概覽（自動載入）</h2><p id="dynMeta">載入中…</p><div class="dyn-grid" id="dynStats"></div><h3>漲幅前5名</h3><div id="dynTop"></div><h3>跌幅前5名</h3><div id="dynBot"></div><p style="opacity:.75">圖表說明：漲跌家數與中位數反映66檔高ROE股票當日廣度；中位數為正代表多數股票上漲。前5名僅供觀察動能，不構成投資建議。現價口徑與圖表工作台一致（prices.json，每日盤後更新）；還原口徑依來源而異，分割可能顯示大跌幅。</p></section>
-<script>
-fetch("research/_gen/prices.json").then(r=>r.json()).then(d=>{
- const rows=Object.entries(d.stocks).map(([code,v])=>({code,...v})).filter(r=>typeof r.chgPct==="number");
- const up=rows.filter(r=>r.chgPct>0).length,dn=rows.filter(r=>r.chgPct<0).length,flat=rows.length-up-dn;
- const sorted=[...rows].sort((a,b)=>a.chgPct-b.chgPct);const med=sorted[Math.floor(sorted.length/2)].chgPct;
- document.getElementById("dynMeta").textContent="資料日期 "+d.date+"｜共 "+rows.length+" 檔｜來源 "+(d.source||"FinMind");
- document.getElementById("dynStats").innerHTML=[["上漲家數",up,"up"],["下跌家數",dn,"dn"],["平盤",flat,""],["中位數漲跌",med.toFixed(2)+"%",med>=0?"up":"dn"]].map(x=>`<div><span>${x[0]}</span><b class="${x[2]}">${x[1]}</b></div>`).join("");
- const tbl=a=>"<table><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌%</th></tr>"+a.map(r=>`<tr><td>${r.code}</td><td>${r.name}</td><td>${r.price}</td><td class="${r.chgPct>=0?"up":"dn"}">${r.chgPct.toFixed(2)}%</td></tr>`).join("")+"</table>";
- document.getElementById("dynTop").innerHTML=tbl([...rows].sort((a,b)=>b.chgPct-a.chgPct).slice(0,5));
- document.getElementById("dynBot").innerHTML=tbl(sorted.slice(0,5));
-}).catch(e=>{document.getElementById("dynMeta").textContent="動態資料載入失敗，請稍後重新整理。";});
-</script>
-<header>
-  <div class="htop">
-    <div class="brand"><span class="logo"><i style="height:7px"></i><i style="height:11px"></i><i style="height:15px"></i></span><b>全球高ROE</b> 行動看板</div>
-    <button class="btn g" style="flex:none;padding:7px 10px" onclick="fontScale()" title="放大文字(100→115→130%循環)">A±</button>
-    <button class="btn g" style="flex:none;padding:7px 12px" onclick="refresh(true)">↻ 更新</button>
-  </div>
-  <div class="status"><span><span class="dot" id="mdot"></span> <span id="mstat">載入中…</span></span><span id="upd">—</span></div>
-  <div class="ctrls">
-    <div class="btn" id="alertBtn" onclick="toggleAlert()">🔔 提醒:關</div>
-    <div class="btn" id="pushBtn" onclick="enablePush()">📲 推播:關</div>
-    <div class="btn on" id="autoBtn" onclick="toggleAuto()">⏱ 自動:開</div>
-    <div class="btn" onclick="openProfile()">👤 個人檔</div>
-  </div>
-  <div class="toplinks"><a href="research/">📑 研究報導</a><a href="prices.html#interactive">📊 圖表工作台</a><a href="prices.html">📊 圖表工作台</a><a href="backtest.html">🔬 SMA交叉回測</a><a href="strategy.html">🧭 投資策略</a><a href="banini.html">🙏 巴逆逆指標</a><a href="manual.html">📖 操作手冊</a><a href="report.html">📄 完整報告</a></div>
-  <div class="addbar">
-    <input id="addInput" inputmode="numeric" placeholder="輸入股票代號加入自選(如 2317)" onkeydown="if(event.key==='Enter')addStock()">
-    <button onclick="addStock()">＋加入</button>
-  </div>
-  <div class="topn" id="topnRow"><span>長青排行顯示前</span></div>
-</header>
+<body><nav class="unav" aria-label="站內分頁"><div class="unav-links"><a href="index.html" class="on">🏠 首頁</a><a href="prices.html">📊 圖表工作台</a><a href="strategy.html">🧭 策略</a><a href="manual.html">📖 操作手冊</a><a href="report.html">📑 完整報告</a></div><div class="unav-voice"><button id="voice-search" aria-label="語音輸入查詢">🎤<span class="vt"> 語音查詢</span></button><button id="voice-speak" aria-label="語音說明">🔊<span class="vt"> 語音說明</span></button></div></nav>
 
-<div class="marquee"><div class="mq-track" id="mqTrack">📰 載入即時新聞中…</div></div>
 
-<div class="disc">⚠️ 報價/五檔/量來自證交所公開資料、經第三方代理,<b>可能延遲、盤後為前收</b>。本頁<b>不連券商、不下單</b>;「模擬持有」純本機記錄(localStorage)、不上傳、不記錄到雲端。新聞來自 Google 新聞。<b>非投資建議。</b> <b id="vbase" style="color:var(--goldlt)"></b></div>
-
-<!-- 寶雅 5904 TradingView 策略參考卡 -->
-<div class="wrap" style="padding-bottom:0">
-  <div class="card" style="border:1px solid var(--gold);padding:14px">
-    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-      <b style="font-size:16px">📈 寶雅 5904 · 回測策略A v7（半倉＋買賣訊號）</b>
-      <span style="color:var(--mut);font-size:12px">資料截至 2026-12-11 收盤</span>
-    </div>
-    <div style="font-size:13px;line-height:1.8;margin-top:8px">
-      股價收盤 <b>67.5 元</b>（-4.26%）｜ROE（近四季）<b>49.7%</b>｜2026Q3 EPS <b>0.95 元</b>｜本益比 <b>18.75 倍</b>｜股價淨值比 <b>8.69 倍</b><br>
-      Fast SMA5 <b>69.5</b>｜Slow SMA58 <b>71.6</b>｜目前<b>空倉、無買進訊號</b><br>
-      規則：5日線向上穿58日線買進（半倉）；5日線向下跌破58日線、或跌破進場價 -8% 賣出；只做多、不加碼。<br>
-      回測（2005-06-30～2026-12-11，初始資金 NT$1,000,000）：淨利 <b>+44.57%</b>、72筆、勝率 16.67%、獲利因子 1.27、<b>最大回撤 62.70%</b>。<br>
-      <span style="color:var(--mut)">歷史回測僅供研究，不代表未來績效，非投資建議。最大回撤很大，請勿只看淨利。</span>
-    </div>
-    <a href="https://tw.tradingview.com/chart/utDaNpgv/" target="_blank" rel="noopener"
-       style="display:inline-block;margin-top:10px;color:#1a1407;background:var(--gold);padding:8px 16px;border-radius:9px;font-weight:700;text-decoration:none">
-      在 TradingView 開啟圖表 →
-    </a>
-  </div>
 </div>
 
 <div class="wrap">
@@ -309,7 +255,6 @@ fetch("research/_gen/prices.json").then(r=>r.json()).then(d=>{
 </div>
 
 <footer>
-  <a href="research/" style="display:inline-block;margin:0 4px 10px;color:#1a1407;background:var(--gold);padding:8px 16px;border-radius:9px;font-weight:700;text-decoration:none">📑 每日研究（審核制）</a><a href="prices.html#interactive" style="display:inline-block;margin:0 4px 10px;color:var(--goldlt);border:1px solid var(--gold);padding:8px 16px;border-radius:9px;font-weight:700;text-decoration:none">📊 圖表工作台</a><a href="manual.html" style="display:inline-block;margin:0 4px 10px;color:var(--goldlt);border:1px solid var(--gold);padding:8px 16px;border-radius:9px;font-weight:700;text-decoration:none">📖 操作手冊</a><br>
   資料:證交所TWSE/TPEx即時 ｜ 估值(便宜/合理價)為歷史本益比/淨值比/殖利率推算 ｜ ROE近15年均、IRR為20年含配股<br>
   <b>本工具為數據彙整與下單輔助,非投資建議,盈虧自負。</b>
 </footer>
@@ -670,12 +615,12 @@ async function refresh(manual){
       if(!isNaN(px)){d.price=px;d.live=traded;}
       d.prev=parseFloat(m.y)||d.prev;d.o=m.o&&m.o!=='-'?m.o:d.o;d.h=m.h&&m.h!=='-'?m.h:d.h;d.l=m.l&&m.l!=='-'?m.l:d.l;
       d.vol=m.v||d.vol;d.bid=m.b;d.bidv=m.g;d.ask=m.a;d.askv=m.f;if(m.n)d.name=m.n;});
-    $("#upd").textContent="更新 "+fmtT();
-  }else $("#upd").textContent="即時報價暫不可用("+fmtT()+")";
+    if($("#upd"))$("#upd").textContent="更新 "+fmtT();
+  }else if($("#upd"))$("#upd").textContent="即時報價暫不可用("+fmtT()+")";
   render();checkAlerts();
   WATCH.forEach(d=>{if(d.cheap==null&&!d.valuing&&!d.valFail&&(d.prev||d.price))loadVal(d);});
 }
-function setStatus(){const o=marketOpen();$("#mdot").className="dot "+(o?'open':'closed');$("#mstat").textContent=o?"盤中交易時段":"非交易時段(顯示前收/最後價)";}
+function setStatus(){const o=marketOpen();if(!$("#mdot"))return;$("#mdot").className="dot "+(o?'open':'closed');$("#mstat").textContent=o?"盤中交易時段":"非交易時段(顯示前收/最後價)";}
 
 // ===== 自選股 =====
 async function addStock(){
@@ -753,7 +698,7 @@ async function toggleChart(code){
 
 // ===== 前N名選擇 =====
 function buildTopN(){
-  const row=$("#topnRow");
+  const row=$("#topnRow");if(!row)return;
   [10,20,30,50].forEach(n=>{
     const c=document.createElement('div');c.className='nchip'+(n===topN?' sel':'');c.textContent=n;
     c.onclick=()=>{topN=n;localStorage.setItem('twroe_topn',n);syncTopN();render();};
@@ -765,11 +710,11 @@ function buildTopN(){
   row.appendChild(inp);
   const lab=document.createElement('span');lab.textContent='名(最多50)';row.appendChild(lab);
 }
-function syncTopN(){[...$("#topnRow").querySelectorAll('.nchip')].forEach(c=>c.classList.toggle('sel',+c.textContent===topN));}
+function syncTopN(){if(!$("#topnRow"))return;[...$("#topnRow").querySelectorAll('.nchip')].forEach(c=>c.classList.toggle('sel',+c.textContent===topN));}
 
 // ===== 新聞跑馬燈(台股即時新聞) =====
 async function loadMarquee(){
-  const el=$("#mqTrack");
+  const el=$("#mqTrack");if(!el)return;
   const rss=`https://news.google.com/rss/search?q=${encodeURIComponent('台股 股市')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`;
   const x=await fetchVia(PROXY_T,rss,'text');
   if(!x){el.textContent='📰 新聞暫時無法載入(報價不受影響)';return;}
@@ -800,7 +745,7 @@ async function enablePush(){
     $("#subText").value=j;$("#pmask").classList.add("show");
   }catch(e){alert('開啟推播失敗:'+e);}
 }
-function pushState(on){$("#pushBtn").className="btn"+(on?" on":"");$("#pushBtn").textContent="📲 推播:"+(on?"開":"關");}
+function pushState(on){if(!$("#pushBtn"))return;$("#pushBtn").className="btn"+(on?" on":"");$("#pushBtn").textContent="📲 推播:"+(on?"開":"關");}
 function copySub(){const t=$("#subText");t.select();try{navigator.clipboard.writeText(t.value);}catch(e){document.execCommand('copy');}alert('已複製!貼到 GitHub repo 的 subscriptions.json 陣列 [] 內,push 上去即可。');}
 function repoInfo(){const h=location.hostname,parts=location.pathname.split('/').filter(Boolean);
   if(h.endsWith('github.io'))return{owner:h.split('.')[0],repo:parts[0]||''};return null;}
@@ -813,13 +758,13 @@ function submitSubCloud(){
 
 // ===== 到價提醒 =====
 function toggleAlert(){if(!alertOn){if('Notification'in window&&Notification.permission!=='granted')Notification.requestPermission();alertOn=true;}else alertOn=false;
-  $("#alertBtn").className="btn"+(alertOn?" on":"");$("#alertBtn").textContent="🔔 提醒:"+(alertOn?"開":"關");}
+  if($("#alertBtn"))$("#alertBtn").className="btn"+(alertOn?" on":"");if($("#alertBtn"))$("#alertBtn").textContent="🔔 提醒:"+(alertOn?"開":"關");}
 function checkAlerts(){if(!alertOn)return;ANALYZED.forEach(d=>{
   if(d.price<=d.cheap&&!alerted[d.code]){alerted[d.code]=true;const msg=`${d.name}(${d.code}) 現價 ${d.price} ≤ 便宜價 ${d.cheap}（估值偏低·歷史相對低檔）`;
     if('Notification'in window&&Notification.permission==='granted')new Notification("🟢 到價提醒（估值偏低）",{body:msg});}
   if(d.price>d.cheap)alerted[d.code]=false;});}
 
-function toggleAuto(){autoOn=!autoOn;$("#autoBtn").className="btn"+(autoOn?" on":"");$("#autoBtn").textContent="⏱ 自動:"+(autoOn?"開":"關");loop();}
+function toggleAuto(){autoOn=!autoOn;if($("#autoBtn"))$("#autoBtn").className="btn"+(autoOn?" on":"");if($("#autoBtn"))$("#autoBtn").textContent="⏱ 自動:"+(autoOn?"開":"關");loop();}
 function loop(){clearInterval(timer);if(autoOn)timer=setInterval(()=>{if(marketOpen())refresh();else setStatus();},20000);}
 
 // ===== 長期模擬持有(純本機 localStorage,不連券商/不上傳/不記錄到雲端) =====
@@ -946,83 +891,7 @@ function exportProfileXls(){  // Excel(.xls, SpreadsheetML/HTML表格,Excel可�
   SIM.forEach(h=>{const cur=(byCode(h.code)||{}).price||h.buy;
     rows.push(['模擬持有',h.code,h.name,h.buy,h.shares,h.date,((cur-h.buy)/h.buy*100).toFixed(1)]);});
   const tbl='<table border="1">'+rows.map(r=>'<tr>'+r.map(c=>`<td>${String(c).replace(/</g,'&lt;')}</td>`).join('')+'</tr>').join('')+'</table>';
-  const html=`﻿<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><h3>高ROE個人檔（本機匯出，非投資建議）</h3>${tbl}<script id="voice-v2">
-(function(){
-document.querySelectorAll('table').forEach(function(t){if(!t.parentElement.classList.contains('tbl-scroll')&&!t.closest('.tblwrap')){var d=document.createElement('div');d.className='tbl-scroll';t.parentNode.insertBefore(d,t);d.appendChild(t);}});
-var toast=document.createElement('div');toast.className='voice-toast';document.body.appendChild(toast);
-function show(m,ms){toast.textContent=m;toast.style.display='block';clearTimeout(show._t);show._t=setTimeout(function(){toast.style.display='none'},ms||3500);}
-var PAGES={'首頁':'index.html','前五十':'prices.html','前50':'prices.html','排名':'prices.html','股價':'prices.html','週期':'prices.html','互動':'prices.html#interactive','圖表':'prices.html','工作台':'prices.html','回測':'backtest.html','投資策略':'strategy.html','策略一':'strategy1.html','策略1':'strategy1.html','巴菲特':'buffett.html','巴逆逆':'banini.html','手冊':'manual.html','報告':'report.html'};
-var mic=document.getElementById('voice-search'),spk=document.getElementById('voice-speak');
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(mic){if(!SR){mic.title='此瀏覽器不支援語音輸入，請用 Chrome 或 Edge';}
-mic.addEventListener('click',function(){
- if(!SR){show('此瀏覽器不支援語音輸入，請改用 Chrome 或 Edge，或直接點選分頁查詢。',5000);return;}
- var r=new SR();r.lang='zh-TW';r.interimResults=false;r.maxAlternatives=3;
- mic.classList.add('rec');mic.textContent='🔴 聆聽中…';show('請說股票代號或名稱，例如「寶雅」或「五九零四」，或說分頁名稱。',6000);
- r.onresult=function(e){var t=e.results[0][0].transcript.replace(/[\s，。,.]/g,'');show('聽到：「'+t+'」，查詢中…');
-  for(var k in PAGES){if(t.indexOf(k)>=0){location.href=PAGES[k];return;}}
-  var digits=t.replace(/[^0-9]/g,'');
-  fetch('research/_gen/prices.json').then(function(x){return x.json()}).then(function(d){
-   var st=d.stocks||{};var hit=null;
-   if(digits&&st[digits])hit=digits;
-   if(!hit){for(var c in st){if(st[c].name&&t.indexOf(st[c].name)>=0){hit=c;break;}}}
-   if(hit){show('找到 '+hit+' '+st[hit].name+'，開啟股價圖…');location.href='prices.html?code='+hit;}
-   else show('找不到「'+t+'」，請再說一次代號或名稱。',5000);
-  }).catch(function(){show('資料載入失敗，請稍後再試。',5000);});};
- r.onerror=function(e){show('語音辨識失敗（'+e.error+'），請確認麥克風權限後再試。',5000);};
- r.onend=function(){mic.classList.remove('rec');mic.innerHTML='🎤<span class="vt"> 語音查詢</span>';};
- r.start();});}
-if(spk){spk.addEventListener('click',function(){
- if(!('speechSynthesis' in window)){show('此瀏覽器不支援語音朗讀。',5000);return;}
- if(speechSynthesis.speaking){speechSynthesis.cancel();spk.innerHTML='🔊<span class="vt"> 語音說明</span>';return;}
- var u=new SpeechSynthesisUtterance(document.title.split('·')[0]+'。'+"全球高ROE行動看板首頁。彙整六十六檔高ROE股票的即時價格、漲跌概覽與策略訊號，可點選各分頁查看排名、圖表與回測。");
- u.lang='zh-TW';u.rate=1;
- var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf('zh')===0});
- if(vs.length)u.voice=vs[0];
- u.onend=function(){spk.innerHTML='🔊<span class="vt"> 語音說明</span>';};
- spk.innerHTML='⏹<span class="vt"> 停止朗讀</span>';speechSynthesis.speak(u);});}
-})();
-</script><script id="ds-v3-js">
-(function(){
- // tables -> horizontal scroll wrappers (no page overflow)
- document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('v3-wrap')){var w=document.createElement('div');w.className='v3-wrap';t.parentNode.insertBefore(w,t);w.appendChild(t);}});
- // mobile bottom nav (5 core views), keep full nav scrollable on top
- var page=(location.pathname.split('/').pop()||'index.html');
- var items=[['index.html','🏠','首頁'],['prices.html','📊','圖表'],['backtest.html','🔬','回測'],['strategy.html','🧭','策略'],['buffett.html','🎩','巴菲特']];
- var nav=document.createElement('nav');nav.className='v3-bottom';nav.setAttribute('aria-label','核心分頁');
- nav.innerHTML=items.map(function(x){return '<a href="'+x[0]+'"'+(page===x[0]?' class="on"':'')+'><b>'+x[1]+'</b>'+x[2]+'</a>';}).join('');
- document.body.appendChild(nav);
- // homepage chart-first hero
- var dyn=document.getElementById('dynOverview');
- if(dyn){
-   var hero=document.createElement('section');hero.className='v3-hero';hero.id='v3Hero';
-   hero.innerHTML='<h2>📊 今日市場圖像｜66檔高ROE</h2><p class="v3-meta" id="v3Meta">每日動態資料載入中…</p>'
-    +'<div class="v3-kpis" id="v3Kpis"></div>'
-    +'<h3>漲跌熱力圖（點選看股價圖）</h3><div class="v3-heat" id="v3Heat"></div>'
-    +'<div class="v3-cols"><div><h3>漲幅前8</h3><div id="v3Top"></div></div><div><h3>跌幅前8</h3><div id="v3Bot"></div></div></div>'
-    +'<p class="v3-note">圖表說明：熱力圖顏色深淺＝當日漲跌幅（紅漲綠跌，台股慣例）；長條為漲跌幅大小。資料每日盤後自動更新，非投資建議。</p>';
-   dyn.parentNode.insertBefore(hero,dyn);
-   // fold the old duplicate overview (same numbers) instead of repeating it
-   var fold=document.createElement('details');fold.className='v3-fold';
-   var sum=document.createElement('summary');sum.textContent='📡 動態資料明細（漲跌家數與前5名表）';fold.appendChild(sum);
-   dyn.parentNode.insertBefore(fold,dyn);fold.appendChild(dyn);
-   fetch('research/_gen/prices.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-     var rows=Object.entries(d.stocks).map(function(e){var v=e[1];return{code:e[0],name:v.name,price:v.price,chgPct:v.chgPct,volume:v.volume};}).filter(function(r){return typeof r.chgPct==='number';});
-     var up=rows.filter(function(r){return r.chgPct>0;}).length,dn=rows.filter(function(r){return r.chgPct<0;}).length,flat=rows.length-up-dn;
-     var s=[].concat(rows).sort(function(a,b){return a.chgPct-b.chgPct;});var med=s[Math.floor(s.length/2)].chgPct;
-     document.getElementById('v3Meta').textContent='資料日期 '+d.date+'｜共 '+rows.length+' 檔｜來源 '+(d.source||'FinMind')+'｜每日盤後自動更新';
-     document.getElementById('v3Kpis').innerHTML=[['上漲',up,'v3-up'],['下跌',dn,'v3-dn'],['平盤',flat,''],['中位數漲跌',med.toFixed(2)+'% ',med>=0?'v3-up':'v3-dn']].map(function(x){return '<div class="v3-kpi"><span>'+x[0]+'</span><b class="'+x[2]+'">'+x[1]+'</b></div>';}).join('');
-     function bg(c){var a=Math.min(Math.abs(c)/6,1)*0.75+0.18;return c>=0?'rgba(214,48,49,'+a+')':'rgba(22,163,110,'+a+')';}
-     document.getElementById('v3Heat').innerHTML=[].concat(rows).sort(function(a,b){return b.chgPct-a.chgPct;}).map(function(r){
-       return '<a class="v3-tile" style="background:'+bg(r.chgPct)+'" href="prices.html?code='+r.code+'" title="'+r.code+' '+r.name+' 收盤 '+r.price+'"><b>'+r.name+'</b><i>'+r.code+' '+(r.chgPct>=0?'+':'')+r.chgPct.toFixed(2)+'%</i></a>';}).join('');
-     function bars(a){var mx=Math.max.apply(null,a.map(function(r){return Math.abs(r.chgPct);}));return a.map(function(r){
-       return '<div class="v3-bar"><span>'+r.name+' '+r.code+'</span><div class="v3-track"><div class="v3-fill" style="width:'+(Math.abs(r.chgPct)/mx*100)+'%;'+(r.chgPct<0?'background:linear-gradient(90deg,#16a36e,#2fd08c)':'background:linear-gradient(90deg,#e05252,#ff8a5a)')+'"></div></div><span class="'+(r.chgPct>=0?'v3-up':'v3-dn')+'">'+r.chgPct.toFixed(2)+'%</span></div>';}).join('');}
-     document.getElementById('v3Top').innerHTML=bars([].concat(rows).sort(function(a,b){return b.chgPct-a.chgPct;}).slice(0,8));
-     document.getElementById('v3Bot').innerHTML=bars(s.slice(0,8));
-   }).catch(function(){document.getElementById('v3Meta').textContent='⚠️ 每日動態資料載入失敗，請稍後重新整理；下方明細與其他分頁不受影響。';});
- }
-})();
-</script></body></html>`;
+  const html=`﻿<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><h3>高ROE個人檔（本機匯出，非投資建議）</h3>${tbl}</body></html>`;
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([html],{type:'application/vnd.ms-excel'}));
   a.download='高ROE個人檔_'+new Date().toISOString().slice(0,10)+'.xls';a.click();
@@ -1521,6 +1390,79 @@ buildFilters();buildTopN();setStatus();render();loadValuations();loadPrices();lo
 loadMarquee();setInterval(loadMarquee,10*60*1000);
 if(localStorage.getItem('twroe_push'))pushState(true);
 if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+</script>
+<script id="voice-v2">
+(function(){
+document.querySelectorAll('table').forEach(function(t){if(!t.parentElement.classList.contains('tbl-scroll')&&!t.closest('.tblwrap')){var d=document.createElement('div');d.className='tbl-scroll';t.parentNode.insertBefore(d,t);d.appendChild(t);}});
+var toast=document.createElement('div');toast.className='voice-toast';document.body.appendChild(toast);
+function show(m,ms){toast.textContent=m;toast.style.display='block';clearTimeout(show._t);show._t=setTimeout(function(){toast.style.display='none'},ms||3500);}
+var PAGES={'首頁':'index.html','前五十':'prices.html','前50':'prices.html','排名':'prices.html','股價':'prices.html','週期':'prices.html','互動':'prices.html#interactive','圖表':'prices.html','工作台':'prices.html','回測':'strategy.html#backtest','投資策略':'strategy.html#invest','策略一':'strategy.html#strategy1','策略1':'strategy.html#strategy1','巴菲特':'strategy.html#buffett','巴逆逆':'strategy.html#banini','策略':'strategy.html','手冊':'manual.html','報告':'report.html'};
+var mic=document.getElementById('voice-search'),spk=document.getElementById('voice-speak');
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(mic){if(!SR){mic.title='此瀏覽器不支援語音輸入，請用 Chrome 或 Edge';}
+mic.addEventListener('click',function(){
+ if(!SR){show('此瀏覽器不支援語音輸入，請改用 Chrome 或 Edge，或直接點選分頁查詢。',5000);return;}
+ var r=new SR();r.lang='zh-TW';r.interimResults=false;r.maxAlternatives=3;
+ mic.classList.add('rec');mic.textContent='🔴 聆聽中…';show('請說股票代號或名稱，例如「寶雅」或「五九零四」，或說分頁名稱。',6000);
+ r.onresult=function(e){var t=e.results[0][0].transcript.replace(/[\s，。,.]/g,'');show('聽到：「'+t+'」，查詢中…');
+  for(var k in PAGES){if(t.indexOf(k)>=0){location.href=PAGES[k];return;}}
+  var digits=t.replace(/[^0-9]/g,'');
+  fetch('research/_gen/prices.json').then(function(x){return x.json()}).then(function(d){
+   var st=d.stocks||{};var hit=null;
+   if(digits&&st[digits])hit=digits;
+   if(!hit){for(var c in st){if(st[c].name&&t.indexOf(st[c].name)>=0){hit=c;break;}}}
+   if(hit){show('找到 '+hit+' '+st[hit].name+'，開啟股價圖…');location.href='prices.html?code='+hit;}
+   else show('找不到「'+t+'」，請再說一次代號或名稱。',5000);
+  }).catch(function(){show('資料載入失敗，請稍後再試。',5000);});};
+ r.onerror=function(e){show('語音辨識失敗（'+e.error+'），請確認麥克風權限後再試。',5000);};
+ r.onend=function(){mic.classList.remove('rec');mic.innerHTML='🎤<span class="vt"> 語音查詢</span>';};
+ r.start();});}
+if(spk){spk.addEventListener('click',function(){
+ if(!('speechSynthesis' in window)){show('此瀏覽器不支援語音朗讀。',5000);return;}
+ if(speechSynthesis.speaking){speechSynthesis.cancel();spk.innerHTML='🔊<span class="vt"> 語音說明</span>';return;}
+ var u=new SpeechSynthesisUtterance(document.title.split('·')[0]+'。'+"全球高ROE行動看板首頁。彙整六十六檔高ROE股票的即時價格、漲跌概覽與策略訊號，可點選各分頁查看排名、圖表與回測。");
+ u.lang='zh-TW';u.rate=1;
+ var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf('zh')===0});
+ if(vs.length)u.voice=vs[0];
+ u.onend=function(){spk.innerHTML='🔊<span class="vt"> 語音說明</span>';};
+ spk.innerHTML='⏹<span class="vt"> 停止朗讀</span>';speechSynthesis.speak(u);});}
+})();
+</script><script id="ds-v3-js">
+(function(){
+ // tables -> horizontal scroll wrappers (no page overflow)
+ document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('v3-wrap')){var w=document.createElement('div');w.className='v3-wrap';t.parentNode.insertBefore(w,t);w.appendChild(t);}});
+ // mobile bottom nav (5 core views), keep full nav scrollable on top
+ var page=(location.pathname.split('/').pop()||'index.html');
+ var items=[['index.html','🏠','首頁'],['prices.html','📊','圖表'],['strategy.html','🧭','策略'],['manual.html','📖','手冊'],['report.html','📑','報告']];
+ var nav=document.createElement('nav');nav.className='v3-bottom';nav.setAttribute('aria-label','核心分頁');
+ nav.innerHTML=items.map(function(x){return '<a href="'+x[0]+'"'+(page===x[0]?' class="on"':'')+'><b>'+x[1]+'</b>'+x[2]+'</a>';}).join('');
+ document.body.appendChild(nav);
+ // homepage chart-first hero
+ var dyn=document.querySelector('.unav');
+ if(dyn){
+   var hero=document.createElement('section');hero.className='v3-hero';hero.id='v3Hero';
+   hero.innerHTML='<h2>📊 今日市場圖像｜66檔高ROE</h2><p class="v3-meta" id="v3Meta">每日動態資料載入中…</p>'
+    +'<div class="v3-kpis" id="v3Kpis"></div>'
+    +'<h3>漲跌熱力圖（點選看股價圖）</h3><div class="v3-heat" id="v3Heat"></div>'
+    +'<div class="v3-cols"><div><h3>漲幅前8</h3><div id="v3Top"></div></div><div><h3>跌幅前8</h3><div id="v3Bot"></div></div></div>'
+    +'<p class="v3-note">圖表說明：熱力圖顏色深淺＝當日漲跌幅（紅漲綠跌，台股慣例）；長條為漲跌幅大小。資料每日盤後自動更新，非投資建議。</p>';
+   dyn.parentNode.insertBefore(hero,dyn.nextSibling);
+   fetch('research/_gen/prices.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+     var rows=Object.entries(d.stocks).map(function(e){var v=e[1];return{code:e[0],name:v.name,price:v.price,chgPct:v.chgPct,volume:v.volume};}).filter(function(r){return typeof r.chgPct==='number';});
+     var up=rows.filter(function(r){return r.chgPct>0;}).length,dn=rows.filter(function(r){return r.chgPct<0;}).length,flat=rows.length-up-dn;
+     var s=[].concat(rows).sort(function(a,b){return a.chgPct-b.chgPct;});var med=s[Math.floor(s.length/2)].chgPct;
+     document.getElementById('v3Meta').textContent='資料日期 '+d.date+'｜共 '+rows.length+' 檔｜來源 '+(d.source||'FinMind')+'｜每日盤後自動更新';
+     document.getElementById('v3Kpis').innerHTML=[['上漲',up,'v3-up'],['下跌',dn,'v3-dn'],['平盤',flat,''],['中位數漲跌',med.toFixed(2)+'% ',med>=0?'v3-up':'v3-dn']].map(function(x){return '<div class="v3-kpi"><span>'+x[0]+'</span><b class="'+x[2]+'">'+x[1]+'</b></div>';}).join('');
+     function bg(c){var a=Math.min(Math.abs(c)/6,1)*0.75+0.18;return c>=0?'rgba(214,48,49,'+a+')':'rgba(22,163,110,'+a+')';}
+     document.getElementById('v3Heat').innerHTML=[].concat(rows).sort(function(a,b){return b.chgPct-a.chgPct;}).map(function(r){
+       return '<a class="v3-tile" style="background:'+bg(r.chgPct)+'" href="prices.html?code='+r.code+'" title="'+r.code+' '+r.name+' 收盤 '+r.price+'"><b>'+r.name+'</b><i>'+r.code+' '+(r.chgPct>=0?'+':'')+r.chgPct.toFixed(2)+'%</i></a>';}).join('');
+     function bars(a){var mx=Math.max.apply(null,a.map(function(r){return Math.abs(r.chgPct);}));return a.map(function(r){
+       return '<div class="v3-bar"><span>'+r.name+' '+r.code+'</span><div class="v3-track"><div class="v3-fill" style="width:'+(Math.abs(r.chgPct)/mx*100)+'%;'+(r.chgPct<0?'background:linear-gradient(90deg,#16a36e,#2fd08c)':'background:linear-gradient(90deg,#e05252,#ff8a5a)')+'"></div></div><span class="'+(r.chgPct>=0?'v3-up':'v3-dn')+'">'+r.chgPct.toFixed(2)+'%</span></div>';}).join('');}
+     document.getElementById('v3Top').innerHTML=bars([].concat(rows).sort(function(a,b){return b.chgPct-a.chgPct;}).slice(0,8));
+     document.getElementById('v3Bot').innerHTML=bars(s.slice(0,8));
+   }).catch(function(){document.getElementById('v3Meta').textContent='⚠️ 每日動態資料載入失敗，請稍後重新整理；其他分頁不受影響。';});
+ }
+})();
 </script>
 </body>
 </html>
