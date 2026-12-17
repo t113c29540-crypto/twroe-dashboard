@@ -123,7 +123,7 @@ button,.btn,.chip{color:#f5f8fd}
 .v3-heat{grid-template-columns:repeat(auto-fill,minmax(min(74px,100%),1fr))!important}
 @media(max-width:720px){.wrap,main{padding-left:12px!important;padding-right:12px!important}.unav{padding-left:6px!important;padding-right:6px!important;gap:4px!important}.unav-voice button{padding:8px 9px!important}h1{overflow-wrap:anywhere}}
 </style>
-</head><body><nav class="unav" aria-label="站內分頁"><div class="unav-links"><a href="index.html">🏠 首頁</a><a href="prices.html">📊 圖表工作台</a><a href="strategy.html">🧭 策略</a><a href="manual.html" class="on">📖 操作手冊</a><a href="report.html">📑 完整報告</a></div><div class="unav-voice"><button id="voice-search" aria-label="語音輸入查詢">🎤<span class="vt"> 語音查詢</span></button><button id="voice-speak" aria-label="語音說明">🔊<span class="vt"> 語音說明</span></button></div></nav><div class="wrap">
+</head><body><nav class="unav" aria-label="站內分頁"><div class="unav-links"><a href="index.html">🏠 首頁</a><a href="prices.html">📊 圖表工作台</a><a href="forecast.html">🔮 情境推估</a><a href="strategy.html">🧭 策略</a><a href="manual.html" class="on">📖 操作手冊</a><a href="report.html">📑 完整報告</a></div><div class="unav-voice"><button id="voice-search" aria-label="語音輸入查詢">🎤<span class="vt"> 語音查詢</span></button><button id="voice-speak" aria-label="語音說明">🔊<span class="vt"> 語音說明</span></button></div></nav><div class="wrap">
 <p class="sub"><a href="index.html">← 回行動看板</a> ｜ <a href="research/">📑 每日研究</a></p>
 <h1>📖 操作手冊</h1>
 <p class="sub">台股高 ROE 長青股看板 — 怎麼用、每個數字什麼意思、有哪些限制。<b>本工具為數據彙整與教育用途，非投資建議。</b></p>
@@ -185,7 +185,7 @@ button,.btn,.chip{color:#f5f8fd}
 document.querySelectorAll('table').forEach(function(t){if(!t.parentElement.classList.contains('tbl-scroll')&&!t.closest('.tblwrap')){var d=document.createElement('div');d.className='tbl-scroll';t.parentNode.insertBefore(d,t);d.appendChild(t);}});
 var toast=document.createElement('div');toast.className='voice-toast';document.body.appendChild(toast);
 function show(m,ms){toast.textContent=m;toast.style.display='block';clearTimeout(show._t);show._t=setTimeout(function(){toast.style.display='none'},ms||3500);}
-var PAGES={'首頁':'index.html','前五十':'prices.html','前50':'prices.html','排名':'prices.html','股價':'prices.html','週期':'prices.html','互動':'prices.html#interactive','圖表':'prices.html','工作台':'prices.html','回測':'strategy.html#backtest','投資策略':'strategy.html#invest','策略一':'strategy.html#strategy1','策略1':'strategy.html#strategy1','巴菲特':'strategy.html#buffett','巴逆逆':'strategy.html#banini','策略':'strategy.html','手冊':'manual.html','報告':'report.html'};
+var PAGES={'情境':'forecast.html','推估':'forecast.html','預測':'forecast.html','未來走勢':'forecast.html','首頁':'index.html','前五十':'prices.html','前50':'prices.html','排名':'prices.html','股價':'prices.html','週期':'prices.html','互動':'prices.html#interactive','圖表':'prices.html','工作台':'prices.html','回測':'strategy.html#backtest','投資策略':'strategy.html#invest','策略一':'strategy.html#strategy1','策略1':'strategy.html#strategy1','巴菲特':'strategy.html#buffett','巴逆逆':'strategy.html#banini','策略':'strategy.html','手冊':'manual.html','報告':'report.html'};
 var mic=document.getElementById('voice-search'),spk=document.getElementById('voice-speak');
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(mic){if(!SR){mic.title='此瀏覽器不支援語音輸入，請用 Chrome 或 Edge';}
@@ -222,7 +222,7 @@ if(spk){spk.addEventListener('click',function(){
  document.querySelectorAll('table').forEach(function(t){if(t.parentElement&&!t.parentElement.classList.contains('v3-wrap')){var w=document.createElement('div');w.className='v3-wrap';t.parentNode.insertBefore(w,t);w.appendChild(t);}});
  // mobile bottom nav (5 core views), keep full nav scrollable on top
  var page=(location.pathname.split('/').pop()||'index.html');
- var items=[['index.html','🏠','首頁'],['prices.html','📊','圖表'],['strategy.html','🧭','策略'],['manual.html','📖','手冊'],['report.html','📑','報告']];
+ var items=[['index.html','🏠','首頁'],['prices.html','📊','圖表'],['forecast.html','🔮','推估'],['strategy.html','🧭','策略'],['manual.html','📖','手冊'],['report.html','📑','報告']];
  var nav=document.createElement('nav');nav.className='v3-bottom';nav.setAttribute('aria-label','核心分頁');
  nav.innerHTML=items.map(function(x){return '<a href="'+x[0]+'"'+(page===x[0]?' class="on"':'')+'><b>'+x[1]+'</b>'+x[2]+'</a>';}).join('');
  document.body.appendChild(nav);
